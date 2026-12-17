@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Echlon Labs (preview)</title>
+<meta name="description" content="Echlon Labs builds systems that run themselves. Echlon AI, Engine, Antivirus, Browser Extension, CRM, ERP and PetBuddy orbit the lab.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070C;--ink:#E8ECF4;--soft:#C9D1E0;--fog:#AEB7C7;--dim:#8A93A6;--panel:#0F131C;--line:#222A3A;--mint:#7FF0DC;
+  --display:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+a{color:var(--mint)}a:hover{color:#B6FFF2}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px}
+.nav a{color:var(--soft);text-decoration:none}
+.nav a:hover{color:#fff}
+.nav .cta{color:#07090E;background:var(--mint);padding:10px 18px;border-radius:999px;font-weight:600}
+.nav .cta:hover{color:#07090E;background:#B6FFF2}
+
+/* hero + starfield */
+.stars{position:relative;overflow:hidden;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 32% 78%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 62%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 52% 40%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 58%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 62% 88%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 92% 30%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 8%,#fff6 50%,transparent 51%);background-size:420px 420px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:24px}
+.eyebrow{margin:0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+h1{margin:0;font-family:var(--display);font-size:clamp(38px,7vw,60px);line-height:1.05;font-weight:700}
+.lede{margin:0;font-size:18px;line-height:1.6;color:var(--fog);max-width:620px}
+
+/* 3D galaxy */
+.scene{--s:1;--ps:1;--lf:1;position:relative;width:100%;max-width:980px;height:calc(560px * var(--s) + 40px * (1 - var(--s)));margin:0 auto;touch-action:manipulation}
+.orbit{position:absolute;left:50%;top:52%;width:760px;height:760px;margin:-380px 0 0 -380px;transform:scale(var(--s));perspective:1600px;perspective-origin:50% 41%}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(66deg)}
+.ring{position:absolute;border-radius:50%;transform-style:preserve-3d;border:1px solid #7FF0DC26;animation:spin linear infinite;animation-duration:var(--d)}
+.slot{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(-66deg);animation:unspin linear infinite;animation-duration:var(--d);scale:var(--ps)}
+.planet{position:absolute;border-radius:50%;cursor:pointer;border:0;padding:0;
+  left:calc(var(--z) / -2);top:calc(var(--z) / -2);width:var(--z);height:var(--z);
+  background:radial-gradient(circle at 32% 30%,#FFFFFFcc 0%,var(--c) 22%,color-mix(in srgb,var(--c) 67%,transparent) 50%,#0A0D14 100%);
+  box-shadow:0 0 18px 2px color-mix(in srgb,var(--c) 53%,transparent),inset -6px -8px 16px #0009;
+  transition:transform .25s,box-shadow .25s}
+.planet:hover,.planet:focus-visible{transform:scale(1.12)}
+.planet.sel{box-shadow:0 0 46px 14px color-mix(in srgb,var(--c) 53%,transparent),inset -6px -8px 16px #0009}
+.plabel{position:absolute;left:50%;top:calc(var(--z) / 2 + 8px);transform:translateX(-50%);white-space:nowrap;font:600 calc(13px * var(--lf)) var(--display);color:var(--ink);text-shadow:0 1px 6px #000;pointer-events:none}
+.core-face{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-66deg)}
+.core{position:absolute;left:-75px;top:-75px;width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#B6FFF2 18%,#3FD9C0 48%,#0B3B3A 100%);
+  box-shadow:0 0 70px 18px #7FF0DC44,inset -18px -18px 40px #0008;animation:pulse 5s ease-in-out infinite;
+  color:#06201E;font:700 17px/1.2 var(--display)}
+@keyframes spin{to{transform:rotateZ(360deg)}}
+@keyframes unspin{from{transform:rotateZ(0deg) rotateX(-66deg)}to{transform:rotateZ(-360deg) rotateX(-66deg)}}
+@keyframes pulse{50%{box-shadow:0 0 90px 30px #7FF0DC55,inset -18px -18px 40px #0008}}
+@media (hover:hover){.scene:hover .ring,.scene:hover .face{animation-play-state:paused}}
+.scene:focus-within .ring,.scene:focus-within .face{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.face,.core{animation:none}.face{transform:rotateX(-66deg)}}
+
+/* detail panel */
+.detail{padding-top:24px;padding-bottom:72px;scroll-margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.card-text{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tag{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sel)}
+.card h2{margin:0;font-family:var(--display);font-size:clamp(28px,5vw,36px)}
+.card-copy{margin:0;font-size:17px;line-height:1.6;color:var(--fog)}
+.visit{background:var(--sel);color:#07090E;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;display:inline-block}
+.visit:hover{color:#07090E;filter:brightness(1.12)}
+.hint{margin:14px 0 0;font-size:14px;color:var(--dim)}
+
+/* services */
+.services{padding-bottom:72px;display:flex;flex-direction:column;gap:24px}
+.section-title{margin:0;font-family:var(--display);font-size:clamp(26px,4.4vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box p{margin:0;color:var(--fog);line-height:1.6}
+
+/* more from the lab */
+.more{border-top:1px solid #1A2030;background:#0A0D14}
+.more .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:20px}
+.more h2{margin:0;font-family:var(--display);font-size:24px;color:var(--soft)}
+.grid-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.proj{display:block;background:var(--panel);border:1px solid #1E2534;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.proj:hover{color:var(--ink);border-color:#7FF0DC66;transform:translateY(-2px)}
+.proj b{display:block;font-weight:600;font-size:15px}
+.proj span{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+
+/* footer */
+.foot{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot p{margin:0;font-family:var(--display);font-size:22px}
+.foot a{font-size:18px}
+
+@media (max-width:820px){.scene{--s:.62;--ps:1.15;--lf:1.2}}
+@media (max-width:520px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .nav{gap:16px;font-size:14px}
+  .lede{font-size:16px}
+  .card{padding:24px;gap:20px}
+  .scene{--s:.46;--ps:1.45;--lf:1.35}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top" id="top">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="5" fill="#7FF0DC"/><circle cx="14" cy="14" r="11" fill="none" stroke="#7FF0DC" stroke-opacity="0.5" stroke-width="1.5"/></svg>
+    Echlon Labs
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#family">Echlon family</a>
+    <a href="#services">Services</a>
+    <a href="#more">More projects</a>
+    <a class="cta" href="#contact">Work with us</a>
+  </nav>
+</header>
+
+<main>
+<section class="stars">
+  <div class="wrap hero">
+    <p class="eyebrow">Echlon Labs</p>
+    <h1>Systems that run themselves.</h1>
+    <p class="lede">Echlon Labs sits at the centre, and every Echlon product orbits it. Tap a planet to meet it.</p>
+  </div>
+
+  <div id="family" class="scene" role="group" aria-label="The Echlon family: Echlon Labs at the centre with its products in orbit">
+    <div class="orbit">
+      <div class="tilt">
+        <div class="ring" style="inset:24%;--d:40s">
+          <div class="slot" style="left:67.1%;top:3.0%"><div class="face">
+            <button class="planet" data-k="ai" style="--z:58px;--c:#7FF0DC" aria-label="Echlon AI"></button><span class="plabel" style="--z:58px">Echlon AI</span>
+          </div></div>
+          <div class="slot" style="left:32.9%;top:97.0%"><div class="face">
+            <button class="planet" data-k="engine" style="--z:50px;--c:#5FB8FF" aria-label="Echlon Engine"></button><span class="plabel" style="--z:50px">Engine</span>
+          </div></div>
+        </div>
+        <div class="ring" style="inset:10%;--d:65s">
+          <div class="slot" style="left:99.2%;top:41.3%"><div class="face">
+            <button class="planet" data-k="av" style="--z:56px;--c:#FF9A57" aria-label="Echlon Antivirus"></button><span class="plabel" style="--z:56px">Antivirus</span>
+          </div></div>
+          <div class="slot" style="left:32.9%;top:97.0%"><div class="face">
+            <button class="planet" data-k="ext" style="--z:46px;--c:#FFD166" aria-label="Echlon Browser Extension"></button><span class="plabel" style="--z:46px">Browser Extension</span>
+          </div></div>
+          <div class="slot" style="left:17.9%;top:11.7%"><div class="face">
+            <button class="planet" data-k="pet" style="--z:50px;--c:#B9A2FF" aria-label="Echlon PetBuddy"></button><span class="plabel" style="--z:50px">PetBuddy</span>
+          </div></div>
+        </div>
+        <div class="ring" style="inset:-4%;--d:95s">
+          <div class="slot" style="left:82.1%;top:88.3%"><div class="face">
+            <button class="planet" data-k="crm" style="--z:52px;--c:#6EE7A0" aria-label="Echlon CRM"></button><span class="plabel" style="--z:52px">CRM</span>
+          </div></div>
+          <div class="slot" style="left:17.9%;top:11.7%"><div class="face">
+            <button class="planet" data-k="erp" style="--z:54px;--c:#FF7AA8" aria-label="Echlon ERP"></button><span class="plabel" style="--z:54px">ERP</span>
+          </div></div>
+        </div>
+        <div class="core-face"><button class="core" data-k="labs" aria-label="Echlon Labs">Echlon<br>Labs</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="detail" class="wrap detail" aria-live="polite">
+  <div class="card" id="card" style="--sel:#7FF0DC">
+    <div class="card-text">
+      <p class="tag" id="sel-tag">The core</p>
+      <h2 id="sel-name">Echlon Labs</h2>
+      <p class="card-copy" id="sel-text">The lab at the centre. We build systems that run themselves, and every Echlon product starts here.</p>
+    </div>
+    <div><a class="visit" id="sel-cta" href="https://echlonlabs.com" target="_blank" rel="noopener">Visit Echlon Labs</a></div>
+  </div>
+  <p class="hint">Tap a planet to see it here. Products without their own site link to Echlon Labs for now.</p>
+</section>
+
+<section id="services" class="wrap services">
+  <h2 class="section-title">What the lab does for you</h2>
+  <div class="grid3">
+    <div class="box"><h3>System optimisation</h3><p>Make customer systems faster and leaner, with quality as the base.</p></div>
+    <div class="box"><h3>Real-time decisions</h3><p>Engines that read live data and act on it as it arrives.</p></div>
+    <div class="box"><h3>Financial-ops consulting</h3><p>Clear costs, clean pipelines and dashboards built on real data.</p></div>
+  </div>
+</section>
+
+<section id="more" class="more">
+  <div class="wrap">
+    <h2>More from the lab</h2>
+    <div class="grid-more">
+      <a class="proj" href="https://cvmanager.echlonlabs.com/" target="_blank" rel="noopener"><b>CV Manager</b><span>Keep your CVs in order</span></a>
+      <a class="proj" href="https://shippy.echlonlabs.com/" target="_blank" rel="noopener"><b>Shippy</b><span>Parcel tracker for Android</span></a>
+      <a class="proj" href="https://networkanalyzer.echlonlabs.com/" target="_blank" rel="noopener"><b>Network Analyzer</b><span>Your Wi-Fi devices, live, on Android</span></a>
+      <a class="proj" href="https://financialmanager.echlonlabs.com/" target="_blank" rel="noopener"><b>Financial Manager</b><span>Personal finance app</span></a>
+      <a class="proj" href="https://studenttrainer.echlonlabs.com/" target="_blank" rel="noopener"><b>Math Trainer</b><span>Practice for students</span></a>
+      <a class="proj" href="https://pythontrainer.echlonlabs.com/" target="_blank" rel="noopener"><b>Python Trainer</b><span>Learn Python by doing</span></a>
+      <a class="proj" href="https://designmaker.echlonlabs.com/" target="_blank" rel="noopener"><b>Design Maker</b><span>A web app for making designs</span></a>
+      <a class="proj" href="https://kinetipix.echlonlabs.com/" target="_blank" rel="noopener"><b>KinetiPix</b><span>A web app from the lab</span></a>
+      <a class="proj" href="https://storm.echlonlabs.com/" target="_blank" rel="noopener"><b>Storm</b><span>Security testing</span></a>
+      <a class="proj" href="https://shield.echlonlabs.com/" target="_blank" rel="noopener"><b>Shield</b><span>Defensive security workflows</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="wrap foot">
+  <p>Have a system that should run itself?</p>
+  <a href="mailto:hello@echlonlabs.com">hello@echlonlabs.com</a>
+</footer>
+
+<script>
+(function(){
+  var LABS='https://echlonlabs.com';
+  var P={
+    labs:{tag:'The core',name:'Echlon Labs',color:'#7FF0DC',url:LABS,text:'The lab at the centre. We build systems that run themselves, and every Echlon product starts here.'},
+    ai:{tag:'AI agents',name:'Echlon AI',color:'#7FF0DC',url:'https://echlonai.echlonlabs.com',text:'A virtual company of AI agents that plans, delegates and does the work.'},
+    engine:{tag:'Platform',name:'Echlon Engine',color:'#5FB8FF',url:LABS,text:'The runtime underneath: it runs Echlon agents on your machines and connects them to your tools.'},
+    av:{tag:'Security',name:'Echlon Antivirus',color:'#FF9A57',url:LABS,text:'Real-time protection for Windows, Linux and Android, with Echlon agents that investigate threats and quarantine them.'},
+    ext:{tag:'Browser',name:'Echlon Browser Extension',color:'#FFD166',url:LABS,text:'Echlon inside your browser: it reads pages and does the clicking and typing for you.'},
+    crm:{tag:'Business',name:'Echlon CRM',color:'#6EE7A0',url:LABS,text:'Customers, deals and follow-ups, kept up to date by Echlon agents.'},
+    erp:{tag:'Business',name:'Echlon ERP',color:'#FF7AA8',url:LABS,text:'Orders, stock and finance in one place, run with Echlon agents.'},
+    pet:{tag:'Desktop companion',name:'Echlon PetBuddy',color:'#B9A2FF',url:LABS,text:'An animated desktop pet that chats with you and runs your PC through Echlon.'}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var btns=document.querySelectorAll('[data-k]');
+
+  function pick(k,scroll){
+    var s=P[k]; if(!s) return;
+    $('card').style.setProperty('--sel',s.color);
+    $('sel-tag').textContent=s.tag;
+    $('sel-name').textContent=s.name;
+    $('sel-text').textContent=s.text;
+    var cta=$('sel-cta');
+    cta.href=s.url;
+    cta.textContent=(s.url===LABS&&k!=='labs')?'Visit Echlon Labs':'Visit '+s.name;
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-k')===k;
+      b.classList.toggle('sel',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(scroll){$('detail').scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-k'),true)})});
+  pick('labs',false);
+
+  // Fit the 760px orbit to the screen; keep planets tappable and labels readable on phones.
+  var scene=$('family');
+  function fit(){
+    var w=scene.clientWidth||window.innerWidth;
+    var s=Math.min(1,w/860);
+    var ps=Math.max(1,0.68/s);
+    var lf=Math.max(1,0.85/(s*ps));
+    scene.style.setProperty('--s',s.toFixed(3));
+    scene.style.setProperty('--ps',ps.toFixed(3));
+    scene.style.setProperty('--lf',lf.toFixed(3));
+  }
+  fit();
+  window.addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
