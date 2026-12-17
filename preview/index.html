@@ -39,7 +39,7 @@ h1{margin:0;font-family:var(--display);font-size:clamp(38px,7vw,60px);line-heigh
 /* 3D galaxy */
 .scene{--s:1;--ps:1;--lf:1;position:relative;width:100%;max-width:980px;height:calc(560px * var(--s) + 40px * (1 - var(--s)));margin:0 auto;touch-action:manipulation}
 .orbit{position:absolute;left:50%;top:42%;width:760px;height:760px;margin:-380px 0 0 -380px;transform:scale(var(--s));perspective:1600px;perspective-origin:50% 41%}
-.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(66deg)}
+.tilt{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:rotateX(66deg)}
 .ring{position:absolute;border-radius:50%;transform-style:preserve-3d;border:1px solid #7FF0DC26;animation:spin linear infinite;animation-duration:var(--d)}
 .slot{position:absolute;width:0;height:0;transform-style:preserve-3d}
 .face{position:absolute;left:-100px;top:-100px;width:200px;height:200px;transform-style:flat;transform:rotateX(-66deg);animation:unspin linear infinite;animation-duration:var(--d);scale:var(--ps);pointer-events:none}
