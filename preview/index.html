@@ -42,7 +42,7 @@ h1{margin:0;font-family:var(--display);font-size:clamp(38px,7vw,60px);line-heigh
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(66deg)}
 .ring{position:absolute;border-radius:50%;transform-style:preserve-3d;border:1px solid #7FF0DC26;animation:spin linear infinite;animation-duration:var(--d)}
 .slot{position:absolute;width:0;height:0;transform-style:preserve-3d}
-.face{position:absolute;left:-100px;top:-100px;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(-66deg);animation:unspin linear infinite;animation-duration:var(--d);scale:var(--ps);pointer-events:none}
+.face{position:absolute;left:-100px;top:-100px;width:200px;height:200px;transform-style:flat;transform:rotateX(-66deg);animation:unspin linear infinite;animation-duration:var(--d);scale:var(--ps);pointer-events:none}
 .planet{position:absolute;border-radius:50%;cursor:pointer;pointer-events:auto;border:0;padding:0;
   left:calc(100px - var(--z) / 2);top:calc(100px - var(--z) / 2);width:var(--z);height:var(--z);
   background:radial-gradient(circle at 32% 30%,#FFFFFFcc 0%,var(--c) 22%,color-mix(in srgb,var(--c) 67%,transparent) 50%,#0A0D14 100%);
@@ -51,7 +51,7 @@ h1{margin:0;font-family:var(--display);font-size:clamp(38px,7vw,60px);line-heigh
 .planet:hover,.planet:focus-visible{transform:scale(1.12)}
 .planet.sel{box-shadow:0 0 46px 14px color-mix(in srgb,var(--c) 53%,transparent),inset -6px -8px 16px #0009}
 .plabel{position:absolute;left:50%;top:calc(100px + var(--z) / 2 + 8px);transform:translateX(-50%);white-space:nowrap;font:600 calc(13px * var(--lf)) var(--display);color:var(--ink);text-shadow:0 1px 6px #000;pointer-events:none}
-.core-face{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;transform-style:preserve-3d;transform:rotateX(-66deg)}
+.core-face{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;transform-style:flat;transform:rotateX(-66deg)}
 .core{position:absolute;left:125px;top:125px;pointer-events:auto;width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;
   background:radial-gradient(circle at 35% 30%,#FFFFFF 0%,#B6FFF2 18%,#3FD9C0 48%,#0B3B3A 100%);
   box-shadow:0 0 70px 18px #7FF0DC44,inset -18px -18px 40px #0008;animation:pulse 5s ease-in-out infinite;
