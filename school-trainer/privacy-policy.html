@@ -15,24 +15,25 @@
   <h1>English Trainer: Privacy Policy</h1>
   <p>Last updated: 19 December 2026</p>
 
-  <p>Echlon Labs ("we") makes English Trainer ("the app", package com.echlonlabs.schooltrainer), an English reading app with stories, quizzes and word meanings in Hebrew. It is meant for school-age learners, including children. <strong>We do not collect, receive or sell any information about you or your child.</strong></p>
+  <p>Echlon Labs ("we") makes English Trainer ("the app", package com.echlonlabs.schooltrainer), an English reading app with stories, quizzes and word meanings in Hebrew. It is meant for school-age learners, including children. <strong>Without a pairing code the app sends us nothing. We never sell information or use it for advertising.</strong></p>
 
   <h2>What stays on the phone</h2>
-  <p>Quiz scores, reading position, saved words, explanations already shown, text size and, if you connect a server, its address and access token. They are kept in the app's private storage, are not included in Android backup, and are deleted when you uninstall the app.</p>
+  <p>Reading position, saved words, explanations already shown, text size and the connection token. They are kept in the app's private storage, are not included in Android backup, and are deleted when you uninstall the app.</p>
 
-  <h2>Without a server</h2>
-  <p>The built-in stories, quizzes and word meanings work on the phone alone, and the app sends nothing over the network. Reading aloud uses the phone's own text-to-speech engine, which has its own privacy settings.</p>
+  <h2>Without a pairing code</h2>
+  <p>The built-in stories, quizzes and word meanings work on the phone alone. Reading aloud uses the phone's own text-to-speech engine, which has its own privacy settings. Google Play checks whether a newer version of the app exists.</p>
 
-  <h2>Optional: your own server</h2>
-  <p>A parent can connect the app to a server that they run themselves. Only then does the app send that server:</p>
+  <h2>Connected to our server</h2>
+  <p>A parent can enter a pairing code that we give out. The app then connects over https to our server (englishtrainer.echlonlabs.com, reached through Cloudflare) and sends:</p>
   <ul>
-    <li>the pairing code typed during setup;</li>
+    <li>the pairing code, once;</li>
     <li>when an explanation is requested, the selected sentence and the sentences just before and after it;</li>
     <li>when a new story is requested, its subject, level and any topic text typed in;</li>
-    <li>requests to download new stories.</li>
-    <li>for the progress page that the server owner can open: the phone's maker and model, the app version, quiz scores for passed chapters and the number of saved words. The server also records when the phone last connected.</li>
+    <li>requests to check for and download stories;</li>
+    <li>the phone's maker and model, the app version, quiz scores for passed chapters and the number of saved words, so the person who gave the code can follow progress.</li>
   </ul>
-  <p>That server uses Anthropic's Claude service, under the account of whoever runs the server, to write explanations and stories, so the sentence or topic text is sent on to Anthropic and handled under <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. None of it comes to us. Do not type names or other personal details as a story topic. Plain http is allowed only inside your home network; other addresses must use https.</p>
+  <p>The server also records when the phone last connected and keeps explanations it has written, so they are not written twice. We ask for no name, email or account. Explanations and stories are written with Anthropic's Claude service, so the sentence or topic text is sent on to Anthropic and handled under <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. Do not type names or other personal details as a story topic.</p>
+  <p>To have a phone's data deleted, or to disconnect it, write to the address below. The data is kept until then.</p>
 
   <h2>What we don't do</h2>
   <p>No ads, no analytics, no account, no location, camera, microphone or contacts, no tracking.</p>
