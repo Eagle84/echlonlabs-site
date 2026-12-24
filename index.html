@@ -68,11 +68,14 @@ mark{background:var(--cyan);color:inherit;font-weight:700;padding:2px 8px}.end{m
 .big{font:900 clamp(48px,6.6vw,88px)/.95 var(--head);letter-spacing:-.01em}.cost .big+p{margin-top:16px;font-size:21px;max-width:24em}.cost .lo .big{color:var(--cyan)}
 .pick>div{padding:36px 34px 38px;color:#fff;background:var(--violet);border-radius:8px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}.pick>div+div{background:var(--ink)}.pick h3{font-size:46px}.pick li{padding:9px 0;border-top:1px solid rgba(255,255,255,.35)}.pick ul{width:100%}.pick a{font-weight:700}
 .ask{gap:36px 72px}.ask p{margin-top:6px;font-weight:400;max-width:34em}
-.last{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}.last>div{flex:1 1 400px;padding:96px 0 88px}.last h2{font-size:clamp(60px,9vw,124px);line-height:.88}.last p{font-size:22px;margin:24px 0 30px;max-width:24em}.last svg{flex:1 1 320px;min-width:0;width:100%;height:auto;display:block}
+.last{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 72px;align-items:stretch;padding-bottom:0}.last>*{min-width:0}.ask-us{display:flex;flex-direction:column}.last h2{font-size:clamp(60px,9vw,124px);line-height:.88}.ask-us p{font-size:22px;margin:24px 0 36px;max-width:24em}.ask-us svg{width:min(100%,400px);height:auto;display:block;margin:auto auto 0}
+.form{background:#fff;color:var(--ink);border-radius:8px;padding:34px 34px 30px;margin-bottom:92px;align-self:start}.form label{display:block;font-weight:700;margin:20px 0 6px}.form label:first-child{margin-top:0}.form label span{font-weight:400}.form #t-hint{font-size:17px;font-weight:400;margin:-2px 0 8px}
+.form input,.form textarea{display:block;width:100%;font:500 19px/1.4 var(--body);color:var(--ink);background:#fff;border:2px solid #334155;border-radius:6px;padding:12px 14px}.form textarea{resize:vertical}.form input:focus,.form textarea:focus{outline:3px solid var(--violet);outline-offset:1px}
+.form .btn{border:0;font-family:inherit;cursor:pointer;margin-top:24px;width:100%;justify-content:center}.form .btn:hover{background:var(--ink);color:#fff}.form .btn:disabled{background:#D5DCE6;color:var(--ink);cursor:default}.form .say{font-weight:700}.form .say:not(:empty){margin-top:16px}.form .fine{font-size:16px;font-weight:400;margin-top:16px}.form h3{font-size:46px;margin-bottom:12px}.form h3:focus{outline:0}
 footer .f{max-width:1240px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:17px}
 footer .f{align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{padding:6px 0}
 @media(max-width:1015px){.rev>:first-child{order:2}}
-@media(max-width:600px){h1{line-height:.96}.w{padding:68px 20px 72px}.top,.hero{padding-left:20px;padding-right:20px}.top nav{gap:0 22px}.crew{grid-template-columns:72px minmax(0,1fr)}.crew svg{width:72px}.pick>div{padding:28px 22px}.last>div{padding:68px 0 24px}}
+@media(max-width:600px){h1{line-height:.96}.w{padding:68px 20px 72px}.top,.hero{padding-left:20px;padding-right:20px}.top nav{gap:0 22px}.crew{grid-template-columns:72px minmax(0,1fr)}.crew svg{width:72px}.pick>div{padding:28px 22px}.last{padding-bottom:0}.form{padding:26px 20px;margin-bottom:0}.ask-us p{margin-bottom:0}.ask-us svg{display:none}.last{padding-bottom:68px}}
 @media(prefers-reduced-motion:no-preference){.step{animation:stamp .42s cubic-bezier(.3,0,.5,1) both}.s2{animation-delay:.22s}@keyframes stamp{0%{transform:translateY(-70px)}70%{transform:translateY(0)}85%{transform:translateY(-7px)}100%{transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -82,12 +85,12 @@ footer .f{align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px
 <div class="violet" id="top">
 <header class="top">
 <a class="brand" href="#top"><svg viewBox="0 0 128 128" aria-hidden="true"><path d="M64 16L108 41V87L64 112 20 87V41Z" fill="#0A0E17" stroke="#00E5FF" stroke-width="6"/><path d="M44 44H84L76 53H44ZM44 59H76L68 68H44Z" fill="#00E5FF"/><path d="M44 74H84L76 83H44Z" fill="#A78BFA"/><circle cx="88" cy="63.5" r="4.5" fill="#00E5FF"/></svg>Echlon Labs</a>
-<nav aria-label="Main"><a href="#jobs">What it does</a><a href="#engine">Echlon Engine</a><a href="#ai">Echlon AI</a><a href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></nav>
+<nav aria-label="Main"><a href="#jobs">What it does</a><a href="#engine">Echlon Engine</a><a href="#ai">Echlon AI</a><a href="#trial">Start a free trial</a></nav>
 </header>
 <section class="hero">
 <h1>Your AI has the brains. We make the gloves and boots.</h1>
 <div class="hero-b">
-<div class="hero-t"><p>Echlon Engine gives Claude, Codex or any LLM hands to work your apps and legs to reach them. Then Echlon AI sends in the whole crew.</p><a class="btn" href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></div>
+<div class="hero-t"><p>Echlon Engine gives Claude, Codex or any LLM hands to work your apps and legs to reach them. Then Echlon AI sends in the whole crew.</p><a class="btn" href="#trial">Start a free trial</a></div>
 <svg viewBox="0 0 1060 440" role="img" aria-label="A pair of work gloves and a pair of work boots"><g transform="translate(318 14) rotate(-7) scale(-0.94 0.94)">
 <path d="M74 214L58 84" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M74 224L62.2 117.7" stroke="#00E5FF" stroke-width="55"/><path d="M59 214L47.2 125.7" stroke="#9BF4FF" stroke-width="8"/>
 <path d="M126 200L120 46" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M126 210L121.3 80.0" stroke="#00E5FF" stroke-width="55"/><path d="M111 200L106.3 88.0" stroke="#9BF4FF" stroke-width="8"/>
@@ -259,9 +262,8 @@ footer .f{align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px
 </div>
 </div></section>
 
-<section class="violet" id="contact"><div class="w last" style="padding-top:0;padding-bottom:0">
-<div><h2>Kit out your AI.</h2><p>Tell us one job you want off your hands. We set it up with you, on your own systems, free.</p><a class="btn" href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></div>
-<svg viewBox="56 14 430 366" aria-hidden="true"><g transform="translate(0 21) scale(1)">
+<section class="violet" id="trial"><div class="w last">
+<div class="ask-us"><h2>Kit out your AI.</h2><p>Tell us one job you want off your hands. We set it up with you, on your own systems, free.</p><svg viewBox="56 14 430 366" aria-hidden="true"><g transform="translate(0 21) scale(1)">
 
 <path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
 <path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
@@ -272,10 +274,44 @@ footer .f{align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px
 <path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
 <path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
 <path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
-<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></svg>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></svg></div>
+<form class="form" action="https://forms.echlonlabs.com/" method="post" aria-label="Start a free trial">
+<label for="t-name">Your name</label><input id="t-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="t-company">Company <span>(optional)</span></label><input id="t-company" name="company" autocomplete="organization" maxlength="120">
+<label for="t-job">The job you want off your hands</label><p id="t-hint">What happens today, and in which apps?</p><textarea id="t-job" name="job" rows="5" maxlength="3000" aria-describedby="t-hint" required></textarea>
+<div class="skip" aria-hidden="true"><label for="t-empty">Leave this empty</label><input id="t-empty" name="leave_empty" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Start a free trial</button>
+<p class="say" role="status"></p>
+<p class="fine">Your details go to hello@echlonlabs.com. We use them to set up your trial.</p>
+</form>
 </div></section>
 </main>
 
 <footer class="ink"><div class="f"><span>Echlon Labs</span><nav aria-label="Footer"><a href="#engine">Echlon Engine</a><a href="https://echlonai.echlonlabs.com/">Echlon AI</a><a href="mailto:hello@echlonlabs.com">hello@echlonlabs.com</a></nav></div></footer>
+<script>
+const form = document.querySelector('.form'), say = form.querySelector('.say'), button = form.querySelector('button');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (button.disabled) return;
+  const label = button.textContent, data = Object.fromEntries(new FormData(form));
+  button.disabled = true; button.textContent = 'Sending'; say.textContent = '';
+  try {
+    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(data), signal: AbortSignal.timeout(20000) });
+    const answer = await res.json();
+    if (!res.ok) throw Object.assign(new Error(answer.error), { told: true });
+    const h = document.createElement('h3'), p = document.createElement('p');
+    h.textContent = 'We have it.'; h.tabIndex = -1;
+    p.textContent = 'Thank you, ' + data.name + '. We will write to ' + data.email + ' to set up your trial.';
+    form.replaceChildren(h, p); h.focus();
+  } catch (err) {
+    const a = document.createElement('a');
+    a.href = 'mailto:hello@echlonlabs.com?subject=Free%20trial&body=' + encodeURIComponent('Name: ' + data.name + '\nEmail: ' + data.email + '\nCompany: ' + data.company + '\n\nThe job:\n' + data.job.slice(0, 1500));
+    a.textContent = 'send it by email';
+    say.replaceChildren((err.told ? err.message : 'That did not reach us.') + ' Your details are still here. You can try again or ', a, '.');
+    button.disabled = false; button.textContent = label;
+  }
+});
+</script>
 </body>
 </html>
