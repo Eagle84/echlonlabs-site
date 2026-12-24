@@ -1,531 +1,281 @@
 <!DOCTYPE html>
-<html lang="en" class="nojs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Echlon Labs: the lab behind Echlon AI</title>
-<meta name="description" content="Echlon Labs is an independent software lab. Its flagship is Echlon AI, a software company staffed by agents, surrounded by the security tools, Android apps and web apps the lab builds and runs.">
+<title>Echlon Labs: hands and legs for your AI</title>
+<meta name="description" content="Echlon Engine gives Claude, Codex or any LLM hands to work your apps and legs to reach them. Echlon AI sends a whole company of agents to do the job.">
+<meta name="theme-color" content="#7C3AED">
+<link rel="canonical" href="https://echlonlabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echlonlabs.com/">
+<meta property="og:title" content="Echlon Labs: hands and legs for your AI">
+<meta property="og:description" content="Echlon Engine gives Claude, Codex or any LLM hands to work your apps and legs to reach them. Echlon AI sends a whole company of agents to do the job.">
+<meta property="og:image" content="https://echlonlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800;900&display=swap">
 <style>
-:root{
-  --ink:#080B16; --deep:#0E1326; --panel:#141A33;
-  --indigo:#6366F1; --peri:#9DB8FF; --ice:#E8ECF6; --fog:#A3ADC6;
-  --amber:#F5B544; --pass:#34D399;
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
-}
+:root{--ink:#0A0E17;--cyan:#00E5FF;--violet:#7C3AED;--slate:#F8FAFC;--head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:Barlow,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--ink)}
-body{margin:0;font-family:var(--body);font-size:1.16rem;line-height:1.55;color:var(--ice);
-  background:radial-gradient(120% 90% at 70% 0%,#161C40 0%,var(--deep) 42%,var(--ink) 100%) fixed;overflow-x:hidden}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+html{scroll-behavior:smooth;background:var(--violet)}
+body{margin:0;font:500 19px/1.45 var(--body);color:var(--ink);background:var(--violet);overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--peri);outline-offset:3px;border-radius:6px}
-
-.top{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
-  padding:1rem clamp(1.25rem,5vw,4.5rem);background:linear-gradient(rgba(8,11,22,.86),rgba(8,11,22,0))}
-.mark{display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-weight:700;font-size:1.22rem;text-decoration:none;letter-spacing:-.01em}
-.mark svg{width:1.55rem;height:1.55rem}
-.top nav{display:flex;align-items:center;gap:1.7rem;font-size:1rem;font-weight:500}
-.top nav a:not(.btn){text-decoration:none;color:var(--fog)}
-.top nav a:not(.btn):hover{color:var(--ice)}
-
-.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.8rem 1.35rem;border-radius:12px;transition:background-color .15s ease,border-color .15s ease}
-.btn.solid{background:var(--indigo);color:#fff}
-.btn.solid:hover{background:#7C7FF7}
-.btn.line{border:1.5px solid rgba(157,184,255,.4)}
-.btn.line:hover{border-color:var(--peri)}
-.btn.small{padding:.5rem 1rem;font-size:.98rem}
-
-main{position:relative;z-index:1;pointer-events:none}
-main a,main button{pointer-events:auto}
-section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:6rem clamp(1.25rem,5vw,4.5rem) 3rem}
-.copy{width:min(100%,41rem);text-shadow:0 2px 22px rgba(8,11,22,.95)}
-.copy .btn{text-shadow:none}
-
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,5.6vw,5.2rem);line-height:.98;letter-spacing:-.03em;margin:0 0 1.5rem}
-h1 small{display:block;font-size:.42em;font-weight:600;letter-spacing:-.01em;color:var(--peri);margin-bottom:.7rem;line-height:1.1}
-h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.7vw,3.3rem);line-height:1.03;letter-spacing:-.025em;margin:0 0 1.2rem}
-.lede{font-size:1.28rem;color:var(--ice);max-width:35rem;margin:0 0 1.9rem}
-.row{display:flex;flex-wrap:wrap;gap:.8rem}
-p{margin:0 0 1.1rem}
-.kind{font-weight:600;color:var(--peri);margin:0 0 .7rem}
-
-.flow{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:2.4rem 0 0;padding:0;counter-reset:s}
-.flow li{counter-increment:s;display:flex;align-items:center;gap:.5rem;padding:.42rem .8rem .42rem .5rem;border-radius:10px;font-size:.98rem;font-weight:600;color:var(--fog);
-  background:rgba(20,26,51,.7);border:1px solid rgba(157,184,255,.16);text-shadow:none;transition:color .25s ease,background-color .25s ease,border-color .25s ease}
-.flow li::before{content:counter(s);display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:7px;font-size:.82rem;background:rgba(157,184,255,.14);color:var(--peri);transition:inherit}
-.flow li.done{color:var(--ice)}
-.flow li.done::before{content:"✓";background:rgba(52,211,153,.2);color:var(--pass)}
-.flow li.now{color:#fff;background:rgba(99,102,241,.32);border-color:var(--indigo)}
-.flow li.now::before{background:var(--indigo);color:#fff}
-.flowcap{font-size:.98rem;color:var(--fog);margin:.8rem 0 0}
-
-.points{margin:1.6rem 0 1.8rem;display:grid;gap:1rem}
-.points div{padding-left:1.1rem;border-left:3px solid var(--indigo)}
-.points dt{font-family:var(--display);font-weight:700;font-size:1.2rem}
-.points dd{margin:.15rem 0 0;color:var(--fog)}
-
-.duo{display:flex;align-items:center;gap:1.1rem;margin:0 0 1.7rem;padding:.7rem 1.1rem .7rem .6rem;border-radius:14px;background:rgba(20,26,51,.72);border:1px solid rgba(157,184,255,.18);text-shadow:none}
-.duo canvas{flex:none;width:112px;height:128px}
-.duo p{margin:0;color:var(--fog);font-size:1.02rem;line-height:1.45}
-.duo b{display:block;color:var(--ice);font-family:var(--display);font-size:1.12rem;margin-bottom:.2rem}
-.list{list-style:none;margin:1.3rem 0 0;padding:0}
-.list a{display:grid;grid-template-columns:12.5rem 1fr;gap:0 1.2rem;align-items:baseline;padding:.5rem .8rem .5rem 1rem;border-left:3px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:0 10px 10px 0;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
-.list li+li a{margin-top:.2rem}
-.list .nm{font-family:var(--display);font-weight:700;font-size:1.16rem;grid-row:span 2}
-.list .kd{color:var(--c);font-weight:600;font-size:.98rem}
-.list .ds{grid-column:2;color:var(--fog);font-size:1.02rem;line-height:1.4}
-.list a:hover,.list a:focus-visible,.list a.on{background:color-mix(in srgb,var(--c) 13%,rgba(20,26,51,.75));border-left-color:var(--c)}
-
-#contact .copy{width:min(100%,46rem)}
-#projects .copy{width:min(100%,45rem)}
-#projects{align-items:flex-start;padding-top:5.5rem}
-.build{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.8rem;margin:1.6rem 0}
-.build dt{font-family:var(--display);font-weight:700;font-size:1.12rem}
-.build dd{margin:.15rem 0 0;color:var(--fog);font-size:1.02rem;line-height:1.45}
-.base{padding:1rem 1.2rem;border-radius:12px;background:rgba(245,181,68,.1);border:1px solid rgba(245,181,68,.35)}
-.base b{color:var(--amber)}
-.mail{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.1vw,2.5rem);letter-spacing:-.02em;text-decoration-color:var(--indigo);text-underline-offset:.2em}
-
-footer{position:relative;z-index:1;padding:2rem clamp(1.25rem,5vw,4.5rem) 2.4rem;border-top:1px solid rgba(157,184,255,.14);background:rgba(8,11,22,.8);color:var(--fog);font-size:1rem}
-footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem;padding:0}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ice)}
-
-@media (min-width:1250px){
-  #contact .copy{width:min(100%,62rem)}
-  .build{grid-template-columns:1fr 1fr 1fr}
-}
-@media (max-width:820px){
-  body{font-size:1.1rem}
-  .top nav a:not(.btn){display:none}
-  section{padding:5.5rem 1.25rem 2.5rem}
-  #top{align-items:flex-start}
-  .lede{font-size:1.12rem;margin-bottom:1.3rem}
-  .row .btn{padding:.7rem 1rem;font-size:1rem}
-  .flow{margin-top:1.3rem}
-  .flow li{font-size:.9rem;padding:.3rem .6rem .3rem .4rem}
-  .flowcap{display:none}
-  #projects{padding-top:5.5rem}
-  .list a{grid-template-columns:1fr auto;padding-left:.8rem}
-  .list .nm{grid-row:auto}
-  .list .kd{text-align:right}
-  .list .ds{grid-column:1/-1}
-  .build{grid-template-columns:1fr}
-  .veil .copy{background:rgba(8,11,22,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:1.4rem 1.1rem;margin:0 -.4rem;border-radius:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn,.list a,.flow li{transition:none}
-}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:900}
+h1{font-size:clamp(58px,10.6vw,146px);line-height:.89;letter-spacing:-.01em}
+h2{font-size:clamp(46px,6.4vw,88px);line-height:.94;text-wrap:balance}
+h3{font-size:36px;font-weight:800;line-height:1;text-wrap:balance}
+h4{font-size:23px;line-height:1.2;font-weight:700}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;color:var(--ink);padding:12px 18px}
+.w{max-width:1240px;margin:0 auto;padding:92px 32px 96px}
+.violet{background:var(--violet);color:#fff}.ink{background:var(--ink);color:var(--slate)}.slate{background:var(--slate)}.cyan{background:var(--cyan)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:32px 72px}
+.three-up{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:36px 48px}
+.four-up{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px}
+.two>*,.three-up>*,.four-up>*{min-width:0}
+.lead{font-size:22px}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 30px;border-radius:6px;font-weight:700;font-size:20px;text-decoration:none;background:var(--cyan);color:var(--ink)}
+.btn:hover{background:#fff}.cyan .btn{background:var(--ink);color:#fff}
+.top{max-width:1240px;margin:0 auto;padding:22px 32px 10px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font:900 32px/1 var(--head);text-decoration:none}.brand svg{width:44px;height:44px;margin:-6px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600}.top nav a{padding:10px 0;text-decoration:none}.top nav a:hover,.top nav a:last-child{text-decoration:underline;text-underline-offset:5px}
+.hero{max-width:1240px;margin:0 auto;padding:16px 32px 0}
+.hero-b{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end}
+.hero-t{flex:1 1 320px;align-self:center;padding:28px 0 40px}.hero-t p{font-size:24px;line-height:1.35;margin-bottom:26px;max-width:23em}
+.hero-b svg{display:block;flex:2 1 320px;min-width:0;width:100%;height:auto}
+.job{align-items:center;margin-top:76px}.job h3{font-size:clamp(36px,4vw,52px);text-wrap:balance}.job h3+p{font-size:21px;margin-top:18px;max-width:28em;font-weight:400}
+.win{background:#fff;color:var(--ink);border-radius:8px;overflow:hidden;font-size:16px;font-weight:400}
+.bar{background:var(--violet);color:#fff;padding:12px 20px;font-weight:600}.in{padding:14px 20px 20px}.in>p:first-child{margin:4px 0 8px;font-size:17px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:9px 0}.in .r{border-bottom:1px solid #D5DCE6}.in .r:last-child{border:0}
+.three .r{display:grid;grid-template-columns:1.7fr .9fr 1fr}.three .r span+span{text-align:right;font-variant-numeric:tabular-nums}
+mark{background:var(--cyan);color:inherit;font-weight:700;padding:2px 8px}.end{margin-top:16px;font-weight:700}
+.test{display:flex;flex-wrap:wrap;gap:28px;align-items:center}.test>p{flex:1 1 200px;font-size:20px;font-weight:400}.test>p b{font-size:22px}
+.phone{width:256px;background:#334155;border-radius:36px;padding:12px}.phone>div{background:#fff;color:var(--ink);border-radius:25px;padding:24px 18px;font-size:16px;font-weight:400}.phone b{font-size:21px}
+.wrong{border:3px solid var(--violet);margin:4px -11px 14px;padding:7px 8px;font-weight:700}.pay{background:var(--ink);color:#fff;text-align:center;padding:13px;border-radius:6px;font-weight:700}
+.more{margin-top:92px}.more .cell p{font-weight:400}.more small{display:block;margin-top:12px;font-size:16px;color:#A9B7CC}
+.note{margin-top:44px;font-size:16px;font-weight:400}
+.cell{border-top:4px solid currentColor;padding-top:18px}.cell h3+p{margin-top:10px}
+.kit svg{display:block;width:100%;height:auto}.kit h3{font-size:52px;margin:28px 0 18px}.kit li{border-top:3px solid var(--ink);padding:16px 0}.kit li p{font-weight:400}
+.gap{margin-top:56px}
+.log{background:var(--ink);color:var(--slate);border-radius:8px;padding:24px 26px;font-size:18px}.log p:first-child{font-weight:700;font-size:21px;margin-bottom:10px}
+.log .r{border-top:1px solid #334155;padding:12px 0;align-items:baseline}.log .r span+span{white-space:nowrap;font-weight:700;color:var(--cyan)}.log .stop span+span{color:#C4B5FD}
+.crew{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start}.crew svg{width:104px}.crew h3{font-size:40px}.crew p{margin-top:8px}
+.big{font:900 clamp(48px,6.6vw,88px)/.95 var(--head);letter-spacing:-.01em}.cost .big+p{margin-top:16px;font-size:21px;max-width:24em}.cost .lo .big{color:var(--cyan)}
+.pick>div{padding:36px 34px 38px;color:#fff;background:var(--violet);border-radius:8px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}.pick>div+div{background:var(--ink)}.pick h3{font-size:46px}.pick li{padding:9px 0;border-top:1px solid rgba(255,255,255,.35)}.pick ul{width:100%}.pick a{font-weight:700}
+.ask{gap:36px 72px}.ask p{margin-top:6px;font-weight:400;max-width:34em}
+.last{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}.last>div{flex:1 1 400px;padding:96px 0 88px}.last h2{font-size:clamp(60px,9vw,124px);line-height:.88}.last p{font-size:22px;margin:24px 0 30px;max-width:24em}.last svg{flex:1 1 320px;min-width:0;width:100%;height:auto;display:block}
+footer .f{max-width:1240px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:17px}
+footer .f{align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{padding:6px 0}
+@media(max-width:1015px){.rev>:first-child{order:2}}
+@media(max-width:600px){h1{line-height:.96}.w{padding:68px 20px 72px}.top,.hero{padding-left:20px;padding-right:20px}.top nav{gap:0 22px}.crew{grid-template-columns:72px minmax(0,1fr)}.crew svg{width:72px}.pick>div{padding:28px 22px}.last>div{padding:68px 0 24px}}
+@media(prefers-reduced-motion:no-preference){.step{animation:stamp .42s cubic-bezier(.3,0,.5,1) both}.s2{animation-delay:.22s}@keyframes stamp{0%{transform:translateY(-70px)}70%{transform:translateY(0)}85%{transform:translateY(-7px)}100%{transform:none}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-
+<a class="skip" href="#jobs">Skip to content</a>
+<div class="violet" id="top">
 <header class="top">
-  <a class="mark" href="#top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l5 5-5 5-5-5z" fill="#9DB8FF"/><path d="M6 17l10-5 10 5" fill="none" stroke="#6366F1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 25l13-6.5L29 25" fill="none" stroke="#6366F1" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Echlon Labs
-  </a>
-  <nav aria-label="Main">
-    <a href="#echlon-ai">Echlon AI</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Services</a>
-    <a class="btn solid small" href="mailto:hello@echlonlabs.com">Hire the lab</a>
-  </nav>
+<a class="brand" href="#top"><svg viewBox="0 0 128 128" aria-hidden="true"><path d="M64 16L108 41V87L64 112 20 87V41Z" fill="#0A0E17" stroke="#00E5FF" stroke-width="6"/><path d="M44 44H84L76 53H44ZM44 59H76L68 68H44Z" fill="#00E5FF"/><path d="M44 74H84L76 83H44Z" fill="#A78BFA"/><circle cx="88" cy="63.5" r="4.5" fill="#00E5FF"/></svg>Echlon Labs</a>
+<nav aria-label="Main"><a href="#jobs">What it does</a><a href="#engine">Echlon Engine</a><a href="#ai">Echlon AI</a><a href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></nav>
 </header>
+<section class="hero">
+<h1>Your AI has the brains. We make the gloves and boots.</h1>
+<div class="hero-b">
+<div class="hero-t"><p>Echlon Engine gives Claude, Codex or any LLM hands to work your apps and legs to reach them. Then Echlon AI sends in the whole crew.</p><a class="btn" href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></div>
+<svg viewBox="0 0 1060 440" role="img" aria-label="A pair of work gloves and a pair of work boots"><g transform="translate(318 14) rotate(-7) scale(-0.94 0.94)">
+<path d="M74 214L58 84" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M74 224L62.2 117.7" stroke="#00E5FF" stroke-width="55"/><path d="M59 214L47.2 125.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M126 200L120 46" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M126 210L121.3 80.0" stroke="#00E5FF" stroke-width="55"/><path d="M111 200L106.3 88.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M180 200L186 40" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M180 210L184.7 74.0" stroke="#00E5FF" stroke-width="55"/><path d="M165 200L169.7 82.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M232 214L250 74" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M232 224L245.7 107.7" stroke="#00E5FF" stroke-width="55"/><path d="M217 214L230.7 115.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M250 316C296 296 312 262 326 222" stroke="#F8FAFC" stroke-width="56" stroke-linecap="round" fill="none"/><path d="M240 320C286 302 304 276 316 250" stroke="#00E5FF" stroke-width="57" fill="none"/>
+<path d="M48 200H260C284 246 280 306 246 354H72C44 312 40 250 48 200Z" fill="#00E5FF"/>
+<path d="M48 200H84C76 252 82 310 104 354H72C44 312 40 250 48 200Z" fill="#00B4CC"/>
+<path d="M102 236H226C240 268 236 300 216 328H116C98 300 94 266 102 236Z" fill="#0A0E17"/>
+<path d="M114 248H216C226 270 223 296 208 316H124C110 296 106 270 114 248Z" stroke="#00E5FF" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+<path d="M64 350H254L270 434H48Z" fill="#0A0E17"/><path d="M60 376H259M52 418H267" stroke="#F8FAFC" stroke-width="7"/></g><g transform="translate(262 6) rotate(5) scale(0.98 0.98)">
+<path d="M74 214L58 84" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M74 224L62.2 117.7" stroke="#00E5FF" stroke-width="55"/><path d="M59 214L47.2 125.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M126 200L120 46" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M126 210L121.3 80.0" stroke="#00E5FF" stroke-width="55"/><path d="M111 200L106.3 88.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M180 200L186 40" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M180 210L184.7 74.0" stroke="#00E5FF" stroke-width="55"/><path d="M165 200L169.7 82.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M232 214L250 74" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M232 224L245.7 107.7" stroke="#00E5FF" stroke-width="55"/><path d="M217 214L230.7 115.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M250 316C296 296 312 262 326 222" stroke="#F8FAFC" stroke-width="56" stroke-linecap="round" fill="none"/><path d="M240 320C286 302 304 276 316 250" stroke="#00E5FF" stroke-width="57" fill="none"/>
+<path d="M48 200H260C284 246 280 306 246 354H72C44 312 40 250 48 200Z" fill="#00E5FF"/>
+<path d="M48 200H84C76 252 82 310 104 354H72C44 312 40 250 48 200Z" fill="#00B4CC"/>
+<path d="M102 236H226C240 268 236 300 216 328H116C98 300 94 266 102 236Z" fill="#0A0E17"/>
+<path d="M114 248H216C226 270 223 296 208 316H124C110 296 106 270 114 248Z" stroke="#00E5FF" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+<path d="M64 350H254L270 434H48Z" fill="#0A0E17"/><path d="M60 376H259M52 418H267" stroke="#F8FAFC" stroke-width="7"/></g><g class="step"><g transform="translate(500 78) scale(0.97)">
+
+<path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
+<path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
+<path d="M330 224C412 232 440 270 440 320H318C306 286 310 248 330 224Z" fill="#334155"/>
+<path d="M348 240C396 246 420 266 428 296" stroke="#7C8CA5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M256 44L262 168C266 194 284 208 308 217L284 236C246 224 226 200 222 168L214 36C232 37 246 40 256 44Z" fill="#00E5FF"/>
+<path d="M92 50C138 26 218 26 262 48L263 78C216 60 136 60 90 82Z" fill="#0A0E17"/>
+<path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
+<path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+<path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></g><g class="step s2"><g transform="translate(592 78) scale(0.97)">
+
+<path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
+<path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
+<path d="M330 224C412 232 440 270 440 320H318C306 286 310 248 330 224Z" fill="#334155"/>
+<path d="M348 240C396 246 420 266 428 296" stroke="#7C8CA5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M256 44L262 168C266 194 284 208 308 217L284 236C246 224 226 200 222 168L214 36C232 37 246 40 256 44Z" fill="#00E5FF"/>
+<path d="M92 50C138 26 218 26 262 48L263 78C216 60 136 60 90 82Z" fill="#0A0E17"/>
+<path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
+<path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+<path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></g></svg>
+</div>
+</section>
+</div>
 
 <main>
-  <section id="top">
-    <div class="copy">
-      <h1><small>Echlon Labs</small>The lab behind Echlon AI.</h1>
-      <p class="lede">An independent software lab. At its centre is Echlon AI, a software company staffed by agents. Around it are the security tools, Android apps and web apps the lab builds and runs.</p>
-      <div class="row">
-        <a class="btn solid" href="#echlon-ai">Meet Echlon AI</a>
-        <a class="btn line" href="#contact">Build one with the lab</a>
-      </div>
-      <ol class="flow" aria-label="Stages of an Echlon AI run">
-        <li>Plan</li><li>Approve</li><li>Execute</li><li>Validate</li><li>Deliver</li>
-      </ol>
-      <p class="flowcap">How a goal moves through Echlon AI, playing on the model beside this text.</p>
-    </div>
-  </section>
+<section class="ink" id="jobs"><div class="w">
+<h2>Real jobs. In your real apps.</h2>
+<div class="two job"><div><h3>It catches the invoice that is wrong.</h3><p>It opens each supplier invoice, finds the order in your ERP, compares every line and enters the ones that match. The rest come to you, with the reason.</p></div><div><div class="win"><p class="bar">Supplier invoice 4471</p><div class="in three"><div class="r"><span><b>Bearings, 6204</b></span><span><b>Ordered</b></span><span><b>Billed</b></span></div><div class="r"><span>Quantity</span><span>40</span><span><mark>44</mark></span></div><div class="r"><span>Unit price</span><span>46.00</span><span>46.00</span></div><div class="r"><span>Total</span><span>1,840.00</span><span><mark>2,024.00</mark></span></div><p class="end">Held. Billed for 4 more than you ordered, 184.00 over.</p></div></div></div></div>
+<div class="two job rev"><div><div class="win"><p class="bar">Order confirmation 2041</p><div class="in three"><p><b>Harbour Cafe Supplies</b><br>Asked by email. Now in the CRM and the ERP.</p><div class="r"><span>Espresso cups, 90 ml</span><span>240</span><span>1,080.00</span></div><div class="r"><span>Saucers</span><span>240</span><span>720.00</span></div><div class="r"><span><b>Total</b></span><span></span><span><b>1,800.00</b></span></div></div></div></div><div><h3>It turns an email into a confirmed order.</h3><p>It reads the request, finds the customer, prices it from your spreadsheet, books it in the ERP and writes the confirmation.</p></div></div>
+<div class="two job"><div><h3>It tests your app on a real phone.</h3><p>It installs the new build, signs in, buys something and checks the sums. You get the bug, not a list of passed steps.</p></div><div><div class="test"><div class="phone"><div><p><b>Checkout</b></p><div class="r"><span>Running shoes</span><span>89.00</span></div><div class="r"><span>Discount</span><span>-10.00</span></div><div class="r wrong"><span>Total</span><span>89.00</span></div><p class="pay">Pay now</p></div></div><p><b>Bug found</b><br>The discount shows, but the total ignores it. Steps and screenshot attached, ready for the developer.</p></div></div></div>
+<div class="four-up more">
+<div class="cell"><h3>Release day</h3><p>Checks the build, releases it in steps, watches the errors and writes the notes.</p><small>Git, CI, live shop, error tracker, wiki</small></div>
+<div class="cell"><h3>Service down at night</h3><p>Reads the alert, finds the cause, restores the service and writes the report.</p><small>Monitoring, tracker, status page, email</small></div>
+<div class="cell"><h3>New starter, day one</h3><p>Sets up the accounts, the calendar and the training before they arrive.</p><small>HR system, Windows, calendar, chat</small></div>
+<div class="cell"><h3>Month-end close</h3><p>Matches the bank to the books, explains the differences and prepares the payments.</p><small>Bank, spreadsheet, accounting, email</small></div>
+</div>
+<p class="note">Example jobs with made-up records.</p>
+</div></section>
 
-  <section id="echlon-ai" class="veil">
-    <div class="copy">
-      <p class="kind">The flagship</p>
-      <h2>Echlon AI is a software company staffed by agents.</h2>
-      <p>Describe a goal, approve the plan, and a reviewed, tested result comes back.</p>
-      <dl class="points">
-        <div><dt>The goal finds its own department</dt><dd>A dispatch step reads the goal and hands it to the head who owns that kind of work.</dd></div>
-        <div><dt>Nothing is built until you approve</dt><dd>The head turns the goal into tasks with owners and acceptance criteria, and waits for your go.</dd></div>
-        <div><dt>Tests decide what ships</dt><dd>Specialists build, a named reviewer signs off, and real lint and test runs gate the delivery.</dd></div>
-      </dl>
-      <div class="duo">
-        <canvas id="fig" aria-hidden="true"></canvas>
-        <p><b>A model is the brain. The engine is the hands and legs.</b> Claude, Codex or another LLM does the thinking, and the engine carries it out on real systems.</p>
-      </div>
-      <a class="btn solid" href="https://echlonai.echlonlabs.com/">Visit Echlon AI</a>
-    </div>
-  </section>
+<section class="slate" id="engine"><div class="w">
+<div class="two" style="align-items:end"><h2>Echlon Engine is the kit your AI puts on.</h2><p class="lead">On its own, an AI can only tell you what to click. With the engine on, it does the clicking, in the programs your business already runs.</p></div>
+<div class="two kit gap">
+<div><svg viewBox="0 0 520 330" aria-hidden="true"><path fill="#7C3AED" d="M0 0H520V330H0Z"/><g transform="translate(276 30) rotate(14) scale(0.8 0.8)">
+<path d="M74 214L58 84" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M74 224L62.2 117.7" stroke="#00E5FF" stroke-width="55"/><path d="M59 214L47.2 125.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M126 200L120 46" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M126 210L121.3 80.0" stroke="#00E5FF" stroke-width="55"/><path d="M111 200L106.3 88.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M180 200L186 40" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M180 210L184.7 74.0" stroke="#00E5FF" stroke-width="55"/><path d="M165 200L169.7 82.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M232 214L250 74" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M232 224L245.7 107.7" stroke="#00E5FF" stroke-width="55"/><path d="M217 214L230.7 115.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M250 316C296 296 312 262 326 222" stroke="#F8FAFC" stroke-width="56" stroke-linecap="round" fill="none"/><path d="M240 320C286 302 304 276 316 250" stroke="#00E5FF" stroke-width="57" fill="none"/>
+<path d="M48 200H260C284 246 280 306 246 354H72C44 312 40 250 48 200Z" fill="#00E5FF"/>
+<path d="M48 200H84C76 252 82 310 104 354H72C44 312 40 250 48 200Z" fill="#00B4CC"/>
+<path d="M102 236H226C240 268 236 300 216 328H116C98 300 94 266 102 236Z" fill="#0A0E17"/>
+<path d="M114 248H216C226 270 223 296 208 316H124C110 296 106 270 114 248Z" stroke="#00E5FF" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+<path d="M64 350H254L270 434H48Z" fill="#0A0E17"/><path d="M60 376H259M52 418H267" stroke="#F8FAFC" stroke-width="7"/></g><g transform="translate(222 34) rotate(-12) scale(-0.8 0.8)">
+<path d="M74 214L58 84" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M74 224L62.2 117.7" stroke="#00E5FF" stroke-width="55"/><path d="M59 214L47.2 125.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M126 200L120 46" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M126 210L121.3 80.0" stroke="#00E5FF" stroke-width="55"/><path d="M111 200L106.3 88.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M180 200L186 40" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M180 210L184.7 74.0" stroke="#00E5FF" stroke-width="55"/><path d="M165 200L169.7 82.0" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M232 214L250 74" stroke="#F8FAFC" stroke-width="54" stroke-linecap="round"/><path d="M232 224L245.7 107.7" stroke="#00E5FF" stroke-width="55"/><path d="M217 214L230.7 115.7" stroke="#9BF4FF" stroke-width="8"/>
+<path d="M250 316C296 296 312 262 326 222" stroke="#F8FAFC" stroke-width="56" stroke-linecap="round" fill="none"/><path d="M240 320C286 302 304 276 316 250" stroke="#00E5FF" stroke-width="57" fill="none"/>
+<path d="M48 200H260C284 246 280 306 246 354H72C44 312 40 250 48 200Z" fill="#00E5FF"/>
+<path d="M48 200H84C76 252 82 310 104 354H72C44 312 40 250 48 200Z" fill="#00B4CC"/>
+<path d="M102 236H226C240 268 236 300 216 328H116C98 300 94 266 102 236Z" fill="#0A0E17"/>
+<path d="M114 248H216C226 270 223 296 208 316H124C110 296 106 270 114 248Z" stroke="#00E5FF" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+<path d="M64 350H254L270 434H48Z" fill="#0A0E17"/><path d="M60 376H259M52 418H267" stroke="#F8FAFC" stroke-width="7"/></g></svg><h3>The gloves</h3><ul><li><h4>Windows programs</h4><p>The old ones too, with no API and no plugin.</p></li><li><h4>Excel, Word and Outlook</h4><p>Reads and writes the real files, through Office itself.</p></li><li><h4>Forms and web pages</h4><p>Fills them in and checks what they show.</p></li><li><h4>Android phones</h4><p>A real device, connected by cable.</p></li></ul></div>
+<div><svg viewBox="0 0 520 330" aria-hidden="true"><path fill="#00E5FF" d="M0 0H520V330H0Z"/><g transform="translate(8 22) scale(0.76)">
+<path d="M84 352H452L470 372H70Z" fill="#00B4CC"/>
+<path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
+<path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
+<path d="M330 224C412 232 440 270 440 320H318C306 286 310 248 330 224Z" fill="#334155"/>
+<path d="M348 240C396 246 420 266 428 296" stroke="#7C8CA5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M256 44L262 168C266 194 284 208 308 217L284 236C246 224 226 200 222 168L214 36C232 37 246 40 256 44Z" fill="#A78BFA"/>
+<path d="M92 50C138 26 218 26 262 48L263 78C216 60 136 60 90 82Z" fill="#0A0E17"/>
+<path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
+<path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+<path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g><g transform="translate(150 34) scale(0.76)">
+<path d="M84 352H452L470 372H70Z" fill="#00B4CC"/>
+<path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
+<path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
+<path d="M330 224C412 232 440 270 440 320H318C306 286 310 248 330 224Z" fill="#334155"/>
+<path d="M348 240C396 246 420 266 428 296" stroke="#7C8CA5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M256 44L262 168C266 194 284 208 308 217L284 236C246 224 226 200 222 168L214 36C232 37 246 40 256 44Z" fill="#A78BFA"/>
+<path d="M92 50C138 26 218 26 262 48L263 78C216 60 136 60 90 82Z" fill="#0A0E17"/>
+<path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
+<path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+<path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></svg><h3>The boots</h3><ul><li><h4>Opens the app</h4><p>And waits until its window is really there.</p></li><li><h4>Finds the folder</h4><p>Yours, on your machine.</p></li><li><h4>Calls the service</h4><p>Straight to its API, when it has one.</p></li><li><h4>Runs the command</h4><p>Only the programs you listed.</p></li></ul></div>
+</div>
+</div></section>
 
-  <section id="projects" class="veil">
-    <div class="copy">
-      <h2>Around it</h2>
-      <p>The rest of the lab's work, each on its own address.</p>
-      <ul class="list">
-        <li><a href="https://shield.echlonlabs.com/" style="--c:#F5CB85"><span class="nm">Shield</span><span class="kd">Defensive security</span><span class="ds">A workflow engine for defensive security. It runs your assessments as repeatable workflows and turns raw tool output into prioritised findings you can track.</span></a></li>
-        <li><a href="https://storm.echlonlabs.com/" style="--c:#FF9A7A"><span class="nm">Storm</span><span class="kd">Adversary simulation</span><span class="ds">An authorised adversary-simulation toolkit. It runs controlled red-team exercises that test your detection, your response and your people, in scope and with permission.</span></a></li>
-        <li><a href="https://designmaker.echlonlabs.com/" style="--c:#FFA79E"><span class="nm">Design Maker</span><span class="kd">Web app</span><span class="ds">A web app for making designs.</span></a></li>
-        <li><a href="https://kinetipix.echlonlabs.com/" style="--c:#FF94C9"><span class="nm">KinetiPix</span><span class="kd">Web app</span><span class="ds">A web app from the lab.</span></a></li>
-        <li><a href="https://shippy.echlonlabs.com/" style="--c:#8CC8FF"><span class="nm">Shippy</span><span class="kd">Android app</span><span class="ds">A parcel tracker that reads your orders straight from your AliExpress account. It needs no access to your email.</span></a></li>
-        <li><a href="https://networkanalyzer.echlonlabs.com/" style="--c:#7FE6D8"><span class="nm">Network Analyzer</span><span class="kd">Android app</span><span class="ds">See the devices on your Wi-Fi network and watch their traffic, live.</span></a></li>
-        <li><a href="https://studenttrainer.echlonlabs.com/" style="--c:#FFB07A"><span class="nm">Math Trainer</span><span class="kd">Web app</span><span class="ds">A practice app for school maths.</span></a></li>
-        <li><a href="https://financialmanager.echlonlabs.com/" style="--c:#F2DC8A"><span class="nm">Financial Manager</span><span class="kd">Android app</span><span class="ds">A personal finance app that reads Israeli payslip PDFs and keeps your money in one place.</span></a></li>
-        <li><a href="https://pythontrainer.echlonlabs.com/" style="--c:#A9E8E0"><span class="nm">Python Trainer</span><span class="kd">Web app</span><span class="ds">Practice Python with a tutor that runs on a local language model. Access is by code.</span></a></li>
-        <li><a href="https://cvmanager.echlonlabs.com/" style="--c:#CFE2FA"><span class="nm">CV Manager</span><span class="kd">Web app</span><span class="ds">A web app for keeping your CVs in order.</span></a></li>
-      </ul>
-    </div>
-  </section>
+<section class="cyan"><div class="w">
+<div class="two" style="align-items:center">
+<div><h2>Strong grip. Knows when to let go.</h2><p class="lead" style="margin-top:24px;max-width:26em">It checks the screen after every step and tells you what it saw. Sending, paying and deleting wait for a person, unless you say otherwise.</p></div>
+<div class="log"><p>Enter invoice 4470 in the ERP</p>
+<div class="r"><span>Opened the ERP</span><span>Seen on screen</span></div>
+<div class="r"><span>Set Amount to 1,840.00</span><span>Checked twice</span></div>
+<div class="r"><span>Set Supplier to Nordic Parts</span><span>Checked twice</span></div>
+<div class="r"><span>Pressed Save</span><span>Seen on screen</span></div>
+<div class="r stop"><span>Pay now</span><span>Waiting for you</span></div></div>
+</div>
+<div class="three-up gap">
+<div class="cell"><h3>Only where you say</h3><p>Name the apps, sites and programs it may use, and it refuses the rest.</p></div>
+<div class="cell"><h3>Your mouse stays yours</h3><p>It talks to the controls directly. No fake clicks, no fake typing.</p></div>
+<div class="cell"><h3>You can see it work</h3><p>A violet frame marks the window it is working in.</p></div>
+<div class="cell"><h3>Passwords stay out</h3><p>What it types is never written down, only how long it was.</p></div>
+<div class="cell"><h3>No lucky guesses</h3><p>If two buttons match, it names both and stops.</p></div>
+<div class="cell"><h3>A record of every action</h3><p>What it did, where, and what the check said.</p></div>
+</div>
+</div></section>
 
-  <section id="contact" class="veil">
-    <div class="copy">
-      <h2>Want one built for you?</h2>
-      <p class="pitch">The lab does more than ship apps. It designs the system underneath them, builds the engine that drives it, and tunes it until it can run without a hand on the wheel.</p>
-      <dl class="build">
-        <div><dt>Systems that run themselves</dt><dd>Software that plans its own work, checks the result against written criteria, and refuses to ship what fails.</dd></div>
-        <div><dt>Engines, built from scratch</dt><dd>The core under a product: the planner, the pipeline, the reviewer. Echlon AI is one the lab runs every day.</dd></div>
-        <div><dt>Architecture</dt><dd>The structure before the code: what talks to what, what fails safely, and what it costs to keep running.</dd></div>
-        <div><dt>Optimising your systems</dt><dd>The lab comes into the systems you already run, finds where time and money leak, and tunes them.</dd></div>
-        <div><dt>Decisions in real time</dt><dd>Pipelines and dashboards that turn live data into a decision while it still matters.</dd></div>
-        <div><dt>FinOps consulting</dt><dd>Cloud and AI spend made visible: what each service costs, what it should cost, and what to change.</dd></div>
-        <div><dt>AI optimisation</dt><dd>The right model for each job, measured, with local models on your own hardware where privacy or cost calls for it.</dd></div>
-        <div><dt>Android and web apps</dt><dd>Complete products on their own address, like Shippy, Financial Manager and Python Trainer.</dd></div>
-        <div><dt>Security and infrastructure</dt><dd>Testing tools for the software you already run, and self-hosted setups the lab operates itself.</dd></div>
-      </dl>
-      <p class="base"><b>Quality is the base.</b> Whatever the job, nothing ships until it has been reviewed and tested.</p>
-      <p>Tell the lab what you need:</p>
-      <p><a class="mail" href="mailto:hello@echlonlabs.com">hello@echlonlabs.com</a></p>
-    </div>
-  </section>
+<section class="violet" id="ai"><div class="w">
+<div class="two" style="align-items:end"><h2>Need more than one pair? Send the crew.</h2><p class="lead">Echlon AI is a company of AI agents: 116 roles in 23 departments. Give it a goal and it sends only the few people the job needs.</p></div>
+<ol class="four-up gap"><li class="cell"><h3>Say what you want</h3><p>One sentence is enough. The right department picks it up.</p></li><li class="cell"><h3>Approve the plan</h3><p>You see each task and who does it. Nothing starts before your yes.</p></li><li class="cell"><h3>They do the work</h3><p>In your apps, wearing the gloves and boots.</p></li><li class="cell"><h3>A reviewer signs off</h3><p>Work that falls short goes back to them, not to you.</p></li></ol>
+<div class="three-up" style="margin-top:84px;gap:48px">
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#00E5FF"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#00B4CC"/><path d="M50 8H70V44H50Z" fill="#00B4CC"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>Finance</h3><p>Matches invoices, closes the month and explains the difference.</p></div></div>
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#F8FAFC"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#C7D2E3"/><path d="M50 8H70V44H50Z" fill="#C7D2E3"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>Engineering</h3><p>Builds the feature, tests it and writes the release notes.</p></div></div>
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#C4B5FD"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#A78BFA"/><path d="M50 8H70V44H50Z" fill="#A78BFA"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>Sales</h3><p>Answers the tender, prices the quote and updates the CRM.</p></div></div>
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#F8FAFC"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#C7D2E3"/><path d="M50 8H70V44H50Z" fill="#C7D2E3"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>Security</h3><p>Reads the alert, finds the cause and writes the fix.</p></div></div>
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#C4B5FD"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#A78BFA"/><path d="M50 8H70V44H50Z" fill="#A78BFA"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>Operations</h3><p>Chases the supplier, checks the stock and books the delivery.</p></div></div>
+<div class="crew"><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M16 58C16 26 36 10 60 10S104 26 104 58Z" fill="#00E5FF"/><path d="M16 58C16 34 27 18 42 13 34 26 32 42 33 58Z" fill="#00B4CC"/><path d="M50 8H70V44H50Z" fill="#00B4CC"/><path d="M4 56H116V64Q116 70 110 70H10Q4 70 4 64Z" fill="#0A0E17"/></svg><div><h3>People</h3><p>Sets up the new starter before the first coffee.</p></div></div>
+</div>
+</div></section>
+
+<section class="ink"><div class="w cost">
+<h2 style="max-width:12em">Hire the whole crew. Or just give it the job.</h2>
+<div class="two gap">
+<div><p class="big">$6.2M to $8.3M</p><p>a year in base salaries, to employ all 116 roles yourself.</p></div>
+<div class="lo"><p class="big">Under $50</p><p>for Echlon AI to build a three-task feature, from goal to delivered.</p></div>
+</div>
+<p class="note" style="max-width:52em">Salaries are estimates and yours to change in the product. The $50 is the metered cost of the AI models, not a price for Echlon AI.</p>
+</div></section>
+
+<section class="slate"><div class="w">
+<h2>Which one do you need?</h2>
+<div class="two pick gap" style="gap:24px">
+<div><h3>Echlon Engine</h3><p class="lead">You already have an AI. You want it to stop talking and start doing.</p><ul><li>Plugs into Claude, Codex or any LLM</li><li>Works your apps, files, sites and phones</li><li>Checks every step it takes</li></ul></div>
+<div><h3>Echlon AI</h3><p class="lead">You have a goal. You want it planned, done and checked.</p><ul><li>116 roles, each with a reviewer</li><li>A plan you approve before work starts</li><li>Puts on the engine when a job needs hands</li></ul><a href="https://echlonai.echlonlabs.com/">See Echlon AI</a></div>
+</div>
+<h2 style="margin-top:104px">Before you ask.</h2>
+<div class="two ask gap">
+<div><h4>Which AI can I bring?</h4><p>Claude, Codex or any LLM that can use tools. The engine speaks MCP, the standard way to plug tools into an AI.</p></div>
+<div><h4>Does my app need an API?</h4><p>No. The engine reads the window the way a screen reader does. If the app has an API, it uses that instead.</p></div>
+<div><h4>What does the engine run on?</h4><p>Your own Windows machine. From there it works Windows apps, websites and the Android phones plugged into it.</p></div>
+<div><h4>Will it take over my screen?</h4><p>It does not touch your mouse or keyboard. Some apps do come to the front when they are used.</p></div>
+<div><h4>What if a step goes wrong?</h4><p>It stops there, tells you which step and what is on the screen, and keeps what was already done.</p></div>
+<div><h4>How does the trial work?</h4><p>You name your systems and one job. We set it up with you and you watch a real run, from goal to result.</p></div>
+</div>
+</div></section>
+
+<section class="violet" id="contact"><div class="w last" style="padding-top:0;padding-bottom:0">
+<div><h2>Kit out your AI.</h2><p>Tell us one job you want off your hands. We set it up with you, on your own systems, free.</p><a class="btn" href="mailto:hello@echlonlabs.com?subject=Free%20trial&body=The%20systems%20we%20run%3A%0A%0AOne%20job%20we%20want%20done%3A%0A">Start a free trial</a></div>
+<svg viewBox="56 14 430 366" aria-hidden="true"><g transform="translate(0 21) scale(1)">
+
+<path d="M98 44C140 28 214 28 256 44L262 168C268 206 304 220 352 228 414 238 440 272 440 320H94C86 250 90 122 98 44Z" fill="#F8FAFC"/>
+<path d="M98 44C112 38 132 34 150 33 142 120 140 220 150 320H94C86 250 90 122 98 44Z" fill="#C7D2E3"/>
+<path d="M330 224C412 232 440 270 440 320H318C306 286 310 248 330 224Z" fill="#334155"/>
+<path d="M348 240C396 246 420 266 428 296" stroke="#7C8CA5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M256 44L262 168C266 194 284 208 308 217L284 236C246 224 226 200 222 168L214 36C232 37 246 40 256 44Z" fill="#00E5FF"/>
+<path d="M92 50C138 26 218 26 262 48L263 78C216 60 136 60 90 82Z" fill="#0A0E17"/>
+<path d="M210 104L260 94M213 134L262 124M217 164L264 154M228 194L274 182M250 218L292 202" stroke="#0A0E17" stroke-width="9" stroke-linecap="round"/>
+<path d="M158 98C152 170 152 240 162 312M306 312C296 284 300 254 316 234" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+<path d="M80 316H446V346Q446 358 434 358H404l-6-12h-26l-6 12h-30l-6-12h-26l-6 12H262L246 344H196V358H176l-6-12h-22l-6 12H94Q80 358 80 344Z" fill="#0A0E17"/>
+<path d="M84 320H442" stroke="#334155" stroke-width="5"/></g></svg>
+</div></section>
 </main>
 
-<footer>
-  <ul id="foot"><li><a href="https://echlonai.echlonlabs.com/">Echlon AI</a></li></ul>
-  <div>© 2026 Echlon Labs</div>
-</footer>
-
-<script>
-(function(){
-"use strict";
-document.documentElement.className="js";
-var cv=document.getElementById("fx"),cx=cv.getContext("2d"),W=0,H=0,D=1,mobile=false;
-var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var TAU=Math.PI*2;
-function clamp(v,a,b){return v<a?a:v>b?b:v}
-function lerp(a,b,e){return a+(b-a)*e}
-function smooth(e){return e*e*(3-2*e)}
-function rgba(hex,a){var n=parseInt(hex.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
-
-/* ---------- the model: core, department heads, agents, projects ---------- */
-var R1=150,R2=300,R3=470,Y0=-150,Y1=-40,Y2=60,Y3=150;
-var depts=[],agents=[],projs=[],i,k;
-var counts=[7,7,6,7,6,7,6,6];
-for(i=0;i<8;i++){
-  var da=i/8*TAU; depts.push({a:da,g:0,ag:[]});
-  for(k=0;k<counts[i];k++){
-    agents.push({a:da+(k/(counts[i]-1)-0.5)*TAU/8*0.8,d:i,g:0,ok:0,s:Math.random()*TAU});
-    depts[i].ag.push(agents.length-1);
-  }
-}
-var rows=[].slice.call(document.querySelectorAll(".list a")),foot=document.getElementById("foot");
-rows.forEach(function(r,j){
-  var name=r.querySelector(".nm").textContent;
-  projs.push({a:j/rows.length*TAU+0.3,n:name,c:getComputedStyle(r).getPropertyValue("--c").trim()||"#9DB8FF",url:r.href,g:0,sx:0,sy:0,sr:0});
-  var li=document.createElement("li"),a=document.createElement("a");a.href=r.href;a.textContent=name;li.appendChild(a);foot.appendChild(li);
-});
-function tierY(r){
-  if(r<R1) return lerp(Y0,Y1,r/R1);
-  if(r<R2) return lerp(Y1,Y2,(r-R1)/(R2-R1));
-  return lerp(Y2,Y3,clamp((r-R2)/(R3-R2),0,1.2));
-}
-var motes=[];for(i=0;i<70;i++)motes.push({r:60+Math.random()*520,a:Math.random()*TAU,y:Math.random(),v:0.02+Math.random()*0.04});
-
-/* ---------- camera ---------- */
-var cam={yaw:0,e:0.42,sc:1,cx:0,cy:0,al:1,lab:1},t=0,mx=0,my=0,hover=-1,sel=-1;
-var secs=["top","echlon-ai","projects","contact"].map(function(id){return document.getElementById(id)});
-function fit(wFrac,hFrac){return Math.min(W*wFrac/R3,H*hFrac/330)}
-function key(i){
-  if(mobile){
-    if(i===0) return{e:0.44,sc:fit(0.42,0.145),cx:W*0.5,cy:H*0.835,al:1,lab:0.9};
-    if(i===1) return{e:0.3,sc:fit(0.47,0.21)*1.7,cx:W*0.5,cy:H*0.5,al:0.2,lab:0};
-    if(i===2) return{e:1.3,sc:fit(0.6,0.4),cx:W*0.5,cy:H*0.5,al:0.2,lab:0};
-    return{e:0.6,sc:fit(0.6,0.3),cx:W*0.5,cy:H*0.5,al:0.14,lab:0};
-  }
-  var s=fit(0.255,0.34);
-  if(i===0) return{e:0.42,sc:s,cx:W*0.71,cy:H*0.5,al:1,lab:1};
-  if(i===1) return{e:0.3,sc:s*1.9,cx:W*0.79,cy:H*0.5+95*s*1.9,al:1,lab:0};
-  if(i===2) return{e:1.32,sc:Math.min(W*0.2,H*0.4)/R3,cx:W*0.755,cy:H*0.52,al:1,lab:1};
-  return{e:0.55,sc:s*0.95,cx:W*0.86,cy:H*0.55,al:0.28,lab:0};
-}
-function desired(){
-  var y=scrollY,n=secs.length,j=0;
-  for(var q=0;q<n-1;q++) if(y>=secs[q+1].offsetTop) j=q+1;
-  if(j>=n-1) return key(n-1);
-  var a=key(j),b=key(j+1),top=secs[j].offsetTop,span=secs[j+1].offsetTop-top;
-  var e=smooth(clamp((y-top-Math.max(0,span-H))/Math.min(span,H),0,1));
-  return{e:lerp(a.e,b.e,e),sc:lerp(a.sc,b.sc,e),cx:lerp(a.cx,b.cx,e),cy:lerp(a.cy,b.cy,e),al:lerp(a.al,b.al,e),lab:lerp(a.lab,b.lab,e)};
-}
-var cy_,sy_,ce,se;
-function P(r,a,y){
-  var x=r*Math.cos(a),z=r*Math.sin(a);
-  var x1=x*cy_-z*sy_,z1=x*sy_+z*cy_;
-  var ys=y*ce+z1*se,dp=z1*ce-y*se,p=1500/(1500-dp);
-  return{x:cam.cx+x1*cam.sc*p,y:cam.cy+ys*cam.sc*p,p:p*cam.sc,d:dp};
-}
-
-/* ---------- the run that plays through the model ---------- */
-var STAGE=[1.7,2.9,6.0,7.7,9.6],PERIOD=10.4,flow=[].slice.call(document.querySelectorAll(".flow li")),shown=-2;
-function runOf(tt,off){
-  var n=Math.floor((tt+off)/PERIOD),u=(tt+off)-n*PERIOD,d=((n*3+(off?5:0))%8+8)%8,pick=[];
-  var ag=depts[d].ag;for(var q=0;q<ag.length;q++) if((q+n)%2===0||q===2) pick.push(ag[q]);
-  var st=0;while(st<5&&u>STAGE[st])st++;
-  return{u:u,d:d,pick:pick,st:st};
-}
-function setFlow(st){
-  if(st===shown) return;shown=st;
-  flow.forEach(function(li,j){li.classList.toggle("done",j<st);li.classList.toggle("now",j===st)});
-}
-function dot(p,r,col,a){
-  cx.globalAlpha=a*0.22;cx.fillStyle=col;cx.beginPath();cx.arc(p.x,p.y,r*2.6,0,TAU);cx.fill();
-  cx.globalAlpha=a;cx.beginPath();cx.arc(p.x,p.y,r,0,TAU);cx.fill();
-}
-function packet(a,b,e,col){
-  if(e<=0||e>=1) return;
-  cx.globalAlpha=0.5;cx.strokeStyle=col;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
-  var p={x:lerp(a.x,b.x,e),y:lerp(a.y,b.y,e)};dot(p,3.4*Math.max(0.7,(a.p+b.p)/2),"#FFFFFF",1);
-}
-function ring(r,y,style,lw,fill){
-  cx.beginPath();
-  for(var q=0;q<=80;q++){var p=P(r,q/80*TAU,y);q?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)}
-  if(fill){cx.fillStyle=fill;cx.fill()}
-  cx.strokeStyle=style;cx.lineWidth=lw;cx.stroke();
-}
-
-function draw(){
-  var q,j,p,a,b;
-  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-  cy_=Math.cos(cam.yaw);sy_=Math.sin(cam.yaw);ce=Math.cos(cam.e);se=Math.sin(cam.e);
-  var A=cam.al;
-  /* glow behind the core */
-  var c0=P(0,0,Y0),g=cx.createRadialGradient(c0.x,c0.y,0,c0.x,c0.y,420*cam.sc);
-  g.addColorStop(0,"rgba(99,102,241,"+0.34*A+")");g.addColorStop(0.5,"rgba(99,102,241,"+0.08*A+")");g.addColorStop(1,"rgba(99,102,241,0)");
-  cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  cx.globalAlpha=A;
-  /* tiers */
-  ring(R3,Y3,"rgba(157,184,255,.2)",1,"rgba(99,102,241,.05)");
-  ring(R2,Y2,"rgba(157,184,255,.24)",1,"rgba(99,102,241,.06)");
-  ring(R1,Y1,"rgba(157,184,255,.3)",1,"rgba(99,102,241,.08)");
-  /* motes */
-  cx.fillStyle="#9DB8FF";
-  for(q=0;q<motes.length;q++){var m=motes[q],yy=lerp(230,-260,(m.y+t*m.v)%1);p=P(m.r,m.a,yy);cx.globalAlpha=A*0.3*Math.min(1,p.p/cam.sc);cx.fillRect(p.x,p.y,1.6,1.6)}
-  /* reset glows */
-  for(q=0;q<depts.length;q++)depts[q].g=0;
-  for(q=0;q<agents.length;q++){agents[q].g=0;agents[q].ok=0}
-  for(q=0;q<projs.length;q++)projs[q].g=0;
-  var dp=depts.map(function(d){return P(R1,d.a,Y1)}),ap=agents.map(function(o){return P(R2,o.a,Y2)}),pp=projs.map(function(o){return P(R3,o.a,Y3)});
-  /* edges */
-  cx.globalAlpha=A;cx.lineWidth=1;
-  cx.strokeStyle="rgba(157,184,255,.2)";cx.beginPath();
-  for(q=0;q<8;q++){cx.moveTo(c0.x,c0.y);cx.lineTo(dp[q].x,dp[q].y)}cx.stroke();
-  cx.strokeStyle="rgba(157,184,255,.11)";cx.beginPath();
-  for(q=0;q<agents.length;q++){cx.moveTo(dp[agents[q].d].x,dp[agents[q].d].y);cx.lineTo(ap[q].x,ap[q].y)}cx.stroke();
-  /* runs */
-  var core=0,waves=[];
-  for(var rr=0;rr<2;rr++){
-    var R=runOf(t,rr?PERIOD/2:0),u=R.u,d=R.d;
-    if(!rr) setFlow(R.st>4?5:R.st);
-    if(u<STAGE[0]){packet(c0,dp[d],u/STAGE[0],"#9DB8FF");core=Math.max(core,1-u/STAGE[0]);depts[d].g=u/STAGE[0]}
-    else if(u<STAGE[1]){
-      var e2=(u-STAGE[0])/(STAGE[1]-STAGE[0]);depts[d].g=1;
-      cx.globalAlpha=A*(1-e2*0.4);cx.strokeStyle="#F5B544";cx.lineWidth=2;cx.beginPath();cx.arc(dp[d].x,dp[d].y,lerp(30,9,smooth(e2))*dp[d].p,0,TAU);cx.stroke();
-    }else if(u<STAGE[2]){
-      var e3=(u-STAGE[1])/(STAGE[2]-STAGE[1]);depts[d].g=0.8;
-      for(q=0;q<R.pick.length;q++){
-        j=R.pick[q];packet(dp[d],ap[j],e3*4-q*0.35,"#9DB8FF");
-        if(e3*4-q*0.35>1) agents[j].g=0.55+0.45*Math.sin(t*9+agents[j].s);
-        if(q&&e3>0.45) packet(ap[R.pick[q-1]],ap[j],((e3-0.45)*5+q*0.6)%1.6,"#F5B544");
-      }
-    }else if(u<STAGE[3]){
-      var e4=(u-STAGE[2])/(STAGE[3]-STAGE[2]);depts[d].g=0.8;
-      for(q=0;q<R.pick.length;q++){
-        j=R.pick[q];var on=e4*1.6-q*0.16;
-        if(on>0){agents[j].ok=clamp(on*3,0,1);packet(ap[j],dp[d],on-0.3,"#34D399")}else agents[j].g=0.6;
-      }
-    }else if(u<STAGE[4]){
-      var e5=(u-STAGE[3])/(STAGE[4]-STAGE[3]);
-      for(q=0;q<R.pick.length;q++) agents[R.pick[q]].ok=1-e5;
-      depts[d].g=1-e5;packet(dp[d],c0,e5*3.2,"#34D399");
-      if(e5>0.3){var w=(e5-0.3)/0.7;waves.push(w);core=Math.max(core,1-w)}
-    }
-  }
-  for(q=0;q<waves.length;q++){
-    var wr=waves[q]*R3*1.12;cx.globalAlpha=A*(1-waves[q])*0.9;ring(wr,tierY(wr),"#34D399",2.2);
-    for(j=0;j<projs.length;j++) projs[j].g=Math.max(projs[j].g,Math.exp(-Math.pow((R3-wr)/55,2)));
-    for(j=0;j<agents.length;j++) agents[j].g=Math.max(agents[j].g,0.6*Math.exp(-Math.pow((R2-wr)/45,2)));
-    for(j=0;j<depts.length;j++) depts[j].g=Math.max(depts[j].g,0.7*Math.exp(-Math.pow((R1-wr)/40,2)));
-  }
-  /* hovered or selected project: line from the core */
-  var hs=hover>=0?hover:sel;
-  if(hs>=0){cx.globalAlpha=A*0.8;cx.strokeStyle=projs[hs].c;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(c0.x,c0.y);cx.lineTo(pp[hs].x,pp[hs].y);cx.stroke();projs[hs].g=1}
-  /* nodes, back to front */
-  var items=[];
-  for(q=0;q<agents.length;q++)items.push({k:0,i:q,p:ap[q]});
-  for(q=0;q<8;q++)items.push({k:1,i:q,p:dp[q]});
-  for(q=0;q<projs.length;q++)items.push({k:2,i:q,p:pp[q]});
-  items.sort(function(x,y){return x.p.d-y.p.d});
-  cx.font="600 "+(mobile?12:14)+"px 'Hanken Grotesk',system-ui,sans-serif";cx.textBaseline="middle";
-  for(q=0;q<items.length;q++){
-    var it=items[q];p=it.p;
-    if(it.k===0){var o=agents[it.i];
-      if(o.ok>0) dot(p,3.2*p.p+1,"#34D399",A*(0.5+0.5*o.ok));
-      else dot(p,(2.4+o.g*1.6)*p.p+0.8,o.g>0?"#DCE5FF":"#7F93D8",A*(0.55+0.45*o.g));
-    }else if(it.k===1){var dd=depts[it.i];
-      dot(p,(5.5+dd.g*2.5)*p.p+1,dd.g>0.05?"#C9D6FF":"#8194E8",A*(0.75+0.25*dd.g));
-    }else{var pr=projs[it.i],rad=(8+pr.g*3)*p.p+2;
-      dot(p,rad,pr.c,A*(0.8+0.2*pr.g));
-      cx.globalAlpha=A;cx.strokeStyle="rgba(8,11,22,.9)";cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,rad,0,TAU);cx.stroke();
-      if(pr.g>0.05){cx.globalAlpha=A*pr.g;cx.strokeStyle=pr.c;cx.lineWidth=1.6;cx.beginPath();cx.arc(p.x,p.y,rad+5+pr.g*4,0,TAU);cx.stroke()}
-      pr.sx=p.x;pr.sy=p.y;pr.sr=rad+12;
-      var la=cam.lab*(it.i===hs?1:clamp(0.62+p.d/900,0.38,0.95));
-      if(la>0.03){cx.globalAlpha=A*la;cx.fillStyle=it.i===hs?"#FFFFFF":"#D5DDF3";var right=p.x>=c0.x;cx.textAlign=right?"left":"right";cx.fillText(pr.n,p.x+(right?rad+9:-rad-9),p.y)}
-    }
-  }
-  /* the core */
-  var cs=(17+core*5)*c0.p+4;
-  cx.globalAlpha=A*(0.3+core*0.3);cx.fillStyle="#6366F1";cx.beginPath();cx.arc(c0.x,c0.y,cs*2.5,0,TAU);cx.fill();
-  cx.globalAlpha=A;cx.fillStyle="#E8ECF6";cx.beginPath();cx.moveTo(c0.x,c0.y-cs*1.2);cx.lineTo(c0.x+cs,c0.y);cx.lineTo(c0.x,c0.y+cs*1.2);cx.lineTo(c0.x-cs,c0.y);cx.closePath();cx.fill();
-  cx.fillStyle="#6366F1";cx.beginPath();cx.moveTo(c0.x,c0.y-cs*0.55);cx.lineTo(c0.x+cs*0.46,c0.y);cx.lineTo(c0.x,c0.y+cs*0.55);cx.lineTo(c0.x-cs*0.46,c0.y);cx.closePath();cx.fill();
-  if(A>0.5){cx.globalAlpha=A;cx.fillStyle="#FFFFFF";cx.textAlign="center";cx.font="700 "+(mobile?15:18)+"px 'Bricolage Grotesque',system-ui,sans-serif";cx.fillText("Echlon AI",c0.x,c0.y-cs*1.2-16)}
-  cx.globalAlpha=1;
-}
-
-var last=0;
-function frame(now){
-  var dt=Math.min(0.05,(now-last)/1000||0);last=now;
-  if(!reduce) t+=dt; else t=4.4;
-  var d=desired(),kk=reduce?1:1-Math.exp(-dt*5);
-  cam.e=lerp(cam.e,d.e,kk);cam.sc=lerp(cam.sc,d.sc,kk);cam.cx=lerp(cam.cx,d.cx,kk);cam.cy=lerp(cam.cy,d.cy,kk);cam.al=lerp(cam.al,d.al,kk);cam.lab=lerp(cam.lab,d.lab,kk);
-  cam.yaw=t*0.07+mx*0.22;
-  draw();requestAnimationFrame(frame);
-}
-function resize(){
-  D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;mobile=W<820;
-  cv.width=W*D;cv.height=H*D;
-}
-function pick(e){
-  var best=-1,bd=1e9;
-  for(var q=0;q<projs.length;q++){var dx=e.clientX-projs[q].sx,dy=e.clientY-projs[q].sy,dd=dx*dx+dy*dy;if(dd<projs[q].sr*projs[q].sr&&dd<bd){bd=dd;best=q}}
-  return best;
-}
-function mark(j){sel=j;rows.forEach(function(r,q){r.classList.toggle("on",q===j)})}
-rows.forEach(function(r,j){
-  r.addEventListener("pointerenter",function(){mark(j)});r.addEventListener("focus",function(){mark(j)});
-  r.addEventListener("pointerleave",function(){mark(-1)});r.addEventListener("blur",function(){mark(-1)});
-});
-addEventListener("pointermove",function(e){
-  mx=e.clientX/W-0.5;my=e.clientY/H-0.5;
-  var over=e.target===cv||e.target===document.body||e.target.tagName==="SECTION"||e.target.tagName==="MAIN"||e.target.tagName==="HTML";
-  hover=(over&&cam.al>0.6)?pick(e):-1;
-  document.body.style.cursor=hover>=0?"pointer":"";
-  if(hover>=0||sel<0) rows.forEach(function(r,q){r.classList.toggle("on",q===hover)});
-});
-addEventListener("click",function(e){if(hover>=0&&!e.target.closest("a"))location.href=projs[hover].url});
-addEventListener("resize",resize);
-resize();var d0=desired();cam.e=d0.e;cam.sc=d0.sc;cam.cx=d0.cx;cam.cy=d0.cy;cam.al=d0.al;cam.lab=d0.lab;
-requestAnimationFrame(frame);
-})();
-</script>
-<script>
-/* A model as the brain, the engine as the hands and legs. targets: [] for the small figure, or labels. */
-function echlonFigure(cv,targets,models){
-  var cx=cv.getContext("2d"),W=0,H=0,D=1,t=0,last=0,TAU=Math.PI*2;
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mini=!targets.length,n=mini?4:targets.length,STEP=3.4;
-  var ang=mini?[-0.13,0.33,0.67,1.13]:targets.map(function(_,i){return -0.1+1.2*i/(n-1)});
-  function size(){var r=cv.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D}
-  function pill(x,y,txt,font,fill,stroke,ink,alignRight){
-    cx.font=font;var w=cx.measureText(txt).width+22,h=parseInt(font.match(/(\d+)px/)[1],10)+14,x0=alignRight?x-w:x-w/2;
-    cx.beginPath();cx.roundRect(x0,y-h/2,w,h,h/2);cx.fillStyle=fill;cx.fill();cx.strokeStyle=stroke;cx.lineWidth=1.5;cx.stroke();
-    cx.fillStyle=ink;cx.textAlign="left";cx.textBaseline="middle";cx.fillText(txt,x0+11,y+1);return{w:w,h:h};
-  }
-  function draw(){
-    cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-    var u=(t%STEP)/STEP,turn=Math.floor(t/STEP),act=turn%n,m=Math.min(W,H),small=W<430;
-    var B={x:W*0.5,y:H*(mini?0.2:0.15)},E={x:W*0.5,y:H*(mini?0.52:0.47)},rb=m*(mini?0.15:0.085),re=m*(mini?0.1:0.055);
-    var think=u<0.26?u/0.26:0,sp=(u-0.24)/0.16,lp=(u-0.4)/0.24,done=u>0.64?Math.min(1,(u-0.64)/0.1):0,i,k;
-    /* limbs */
-    for(i=0;i<n;i++){
-      var a=ang[i]*Math.PI,rx=W*(mini?0.36:(small?0.36:0.4)),ry=H*(mini?0.36:0.43),on=i===act;
-      var T={x:E.x+Math.cos(a)*rx,y:E.y+Math.sin(a)*ry+(mini&&Math.sin(a)>0.5?Math.sin(t*2.4+i*Math.PI)*H*0.03:0)};
-      var mx=(E.x+T.x)/2,my=(E.y+T.y)/2,nx=-(T.y-E.y),ny=T.x-E.x,nl=Math.hypot(nx,ny)||1,sw=(Math.sin(t*1.5+i*1.9)*0.09+0.14)*(Math.cos(a)>=0?1:-1);
-      var C={x:mx+nx/nl*nl*sw,y:my+ny/nl*nl*sw};
-      var gap=mini?0:22,dx=T.x-C.x,dy=T.y-C.y,dl=Math.hypot(dx,dy)||1,Hd={x:T.x-dx/dl*gap,y:T.y-dy/dl*gap};
-      cx.strokeStyle=on&&lp>0?"#C9D6FF":"rgba(129,140,248,.7)";cx.lineWidth=mini?3:(on?3.4:2.6);cx.lineCap="round";
-      cx.beginPath();cx.moveTo(E.x,E.y);cx.quadraticCurveTo(C.x,C.y,Hd.x,Hd.y);cx.stroke();
-      /* hand or foot */
-      var ta=Math.atan2(dy,dx),hr=mini?4.5:6,grip=on&&done?0.25:0.6;
-      cx.lineWidth=mini?2.4:2.6;cx.beginPath();
-      for(k=-1;k<=1;k+=2){cx.moveTo(Hd.x,Hd.y);cx.lineTo(Hd.x+Math.cos(ta+k*grip)*hr*1.9,Hd.y+Math.sin(ta+k*grip)*hr*1.9)}cx.stroke();
-      cx.fillStyle="#C9D6FF";cx.beginPath();cx.arc(Hd.x,Hd.y,hr*0.75,0,TAU);cx.fill();
-      if(on&&lp>0&&lp<1){var q=lp,ix=(1-q)*(1-q)*E.x+2*(1-q)*q*C.x+q*q*Hd.x,iy=(1-q)*(1-q)*E.y+2*(1-q)*q*C.y+q*q*Hd.y;
-        cx.fillStyle="rgba(255,255,255,.25)";cx.beginPath();cx.arc(ix,iy,9,0,TAU);cx.fill();cx.fillStyle="#fff";cx.beginPath();cx.arc(ix,iy,3.6,0,TAU);cx.fill()}
-      if(!mini){
-        var ok=on&&done>0,fs=small?12:15;
-        var px=T.x+Math.cos(a)*(small?4:14),py=T.y+Math.sin(a)*16;
-        cx.font="600 "+fs+"px 'Hanken Grotesk',system-ui,sans-serif";var tw=cx.measureText(targets[i]+(ok?" ✓":"")).width+22;
-        px=Math.max(tw/2+4,Math.min(W-tw/2-4,px));
-        pill(px,py,targets[i]+(ok?" ✓":""),"600 "+fs+"px 'Hanken Grotesk',system-ui,sans-serif",ok?"rgba(52,211,153,.16)":"rgba(20,26,51,.92)",ok?"#34D399":"rgba(157,184,255,.35)",ok?"#7CF0C3":"#E8ECF6");
-      }
-    }
-    /* spine */
-    cx.strokeStyle="rgba(195,166,255,.75)";cx.lineWidth=mini?2.4:3;cx.setLineDash([3,7]);cx.lineDashOffset=-t*26;cx.beginPath();cx.moveTo(B.x,B.y+rb*0.9);cx.lineTo(E.x,E.y-re);cx.stroke();cx.setLineDash([]);
-    if(sp>0&&sp<1){var sy=B.y+rb*0.9+(E.y-re-B.y-rb*0.9)*sp;cx.fillStyle="#fff";cx.beginPath();cx.arc(B.x,sy,mini?3:4,0,TAU);cx.fill()}
-    /* the engine */
-    var flash=(sp>0.8&&lp<0.3)?1:0,es=re*(1+flash*0.12);
-    cx.fillStyle="rgba(99,102,241,"+(0.28+flash*0.3)+")";cx.beginPath();cx.arc(E.x,E.y,es*2.1,0,TAU);cx.fill();
-    cx.fillStyle="#E8ECF6";cx.beginPath();cx.moveTo(E.x,E.y-es*1.25);cx.lineTo(E.x+es,E.y);cx.lineTo(E.x,E.y+es*1.25);cx.lineTo(E.x-es,E.y);cx.closePath();cx.fill();
-    cx.fillStyle="#6366F1";cx.beginPath();cx.moveTo(E.x,E.y-es*0.58);cx.lineTo(E.x+es*0.46,E.y);cx.lineTo(E.x,E.y+es*0.58);cx.lineTo(E.x-es*0.46,E.y);cx.closePath();cx.fill();
-    /* the brain */
-    var glow=0.22+0.3*Math.sin(think*Math.PI);
-    cx.fillStyle="rgba(195,166,255,"+glow+")";cx.beginPath();cx.arc(B.x,B.y,rb*1.75,0,TAU);cx.fill();
-    cx.fillStyle="#C3A6FF";var lobes=[[-0.48,-0.12,0.62],[0.48,-0.12,0.62],[-0.2,-0.42,0.52],[0.2,-0.42,0.52],[-0.5,0.3,0.5],[0.5,0.3,0.5],[0,0.28,0.6]];
-    cx.beginPath();for(k=0;k<lobes.length;k++){cx.moveTo(B.x+lobes[k][0]*rb+lobes[k][2]*rb,B.y+lobes[k][1]*rb);cx.arc(B.x+lobes[k][0]*rb,B.y+lobes[k][1]*rb,lobes[k][2]*rb,0,TAU)}cx.fill();
-    cx.strokeStyle="#5B3FB3";cx.lineWidth=Math.max(1.4,rb*0.07);cx.lineCap="round";cx.beginPath();
-    cx.moveTo(B.x,B.y-rb*0.85);cx.bezierCurveTo(B.x-rb*0.14,B.y-rb*0.3,B.x+rb*0.14,B.y+rb*0.2,B.x,B.y+rb*0.8);
-    cx.moveTo(B.x-rb*0.78,B.y-rb*0.05);cx.quadraticCurveTo(B.x-rb*0.45,B.y-rb*0.4,B.x-rb*0.22,B.y-rb*0.02);
-    cx.moveTo(B.x+rb*0.78,B.y-rb*0.05);cx.quadraticCurveTo(B.x+rb*0.45,B.y-rb*0.4,B.x+rb*0.22,B.y-rb*0.02);
-    cx.moveTo(B.x-rb*0.7,B.y+rb*0.42);cx.quadraticCurveTo(B.x-rb*0.42,B.y+rb*0.15,B.x-rb*0.2,B.y+rb*0.45);
-    cx.moveTo(B.x+rb*0.7,B.y+rb*0.42);cx.quadraticCurveTo(B.x+rb*0.42,B.y+rb*0.15,B.x+rb*0.2,B.y+rb*0.45);cx.stroke();
-    if(think>0) for(k=0;k<5;k++){var sa=k*1.3+turn,srr=rb*(0.25+0.5*((k*37)%10)/10),on2=Math.sin(think*Math.PI*3+k)>0.3;if(on2){cx.fillStyle="#fff";cx.beginPath();cx.arc(B.x+Math.cos(sa)*srr,B.y+Math.sin(sa)*srr*0.8,rb*0.07,0,TAU);cx.fill()}}
-    /* labels */
-    if(!mini){
-      var f1="600 "+(small?12:14)+"px 'Hanken Grotesk',system-ui,sans-serif",mdl=models[turn%models.length];
-      cx.font=f1;cx.fillStyle="#C3A6FF";cx.textAlign="left";cx.textBaseline="middle";cx.fillText("The brain",B.x+rb*1.5+4,B.y-13);
-      cx.font="700 "+(small?15:19)+"px 'Bricolage Grotesque',system-ui,sans-serif";cx.fillStyle="#fff";cx.fillText(mdl,B.x+rb*1.5+4,B.y+9);
-      cx.font=f1;cx.fillStyle="#9DB8FF";cx.textAlign="right";cx.fillText("The engine",E.x-re*2.2-4,E.y-11);
-      cx.font="700 "+(small?13:15)+"px 'Hanken Grotesk',system-ui,sans-serif";cx.fillStyle="#E8ECF6";cx.fillText("hands and legs",E.x-re*2.2-4,E.y+9);
-    }
-  }
-  function frame(now){var dt=Math.min(0.05,(now-last)/1000||0);last=now;t=reduce?STEP*2.75:t+dt;draw();if(!reduce)requestAnimationFrame(frame)}
-  addEventListener("resize",function(){size();if(reduce)draw()});size();requestAnimationFrame(frame);
-}
-echlonFigure(document.getElementById("fig"),[],[]);
-</script>
+<footer class="ink"><div class="f"><span>Echlon Labs</span><nav aria-label="Footer"><a href="#engine">Echlon Engine</a><a href="https://echlonai.echlonlabs.com/">Echlon AI</a><a href="mailto:hello@echlonlabs.com">hello@echlonlabs.com</a></nav></div></footer>
 </body>
 </html>
