@@ -1,0 +1,4 @@
+Contact: mailto:hello@echlonlabs.com
+Expires: 2027-12-30T00:00:00Z
+Preferred-Languages: en
+Canonical: https://echlonlabs.com/.well-known/security.txt

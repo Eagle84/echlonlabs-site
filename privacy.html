@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy: Echlon Labs</title>
 <meta name="description" content="What Echlon Labs does with the details you send through the trial form.">
@@ -10,10 +11,10 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap">
-<style>*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;overflow-x:clip}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}svg{display:block}
+<link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Geologica;font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/geologica-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Geologica;font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;overflow-x:clip}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}svg{display:block}
 .w{max-width:1240px;margin:0 auto;padding:0 32px}.mk{width:44px;height:44px;margin:-6px}
 .top{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:14px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}.top nav,footer nav{display:flex;flex-wrap:wrap;gap:0 28px}.top nav a,footer a{padding:10px 0;text-decoration:none}.top nav{align-items:center}.top nav .to{line-height:1.2;padding:6px 0}.top nav .to:hover{text-decoration:none}.to b{font-weight:inherit;border-bottom:3px solid transparent}.to small{display:block;font-size:15px;font-weight:400;margin-top:3px}.to[aria-current] b,.to:hover b{border-color:currentColor}.top nav .cta{border:2px solid currentColor;border-radius:4px;padding:8px 16px}.top nav .cta:hover{text-decoration-thickness:2px}.top nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;text-decoration:none;font-weight:700}.go{font-weight:700;text-decoration:underline;text-underline-offset:5px}a:hover .go{text-decoration-thickness:3px}
@@ -41,5 +42,5 @@ h1,h2,.brand{font-weight:300;letter-spacing:-.035em;line-height:1.02}.brand{font
 @media(max-width:860px){.hb{order:3;margin-top:22px}.lanes{display:none}.relay ol{margin-top:40px}.faq dl{grid-template-columns:minmax(0,1fr)}.faq .w{padding-top:72px;padding-bottom:76px}}
 </style><style>.doc{max-width:760px;padding-top:40px;padding-bottom:80px}.doc h1{display:block;font-size:56px}.doc h2{font-size:28px;margin:32px 0 8px}.draft{background:#FDE68A;color:#0A0E17;padding:8px 14px;margin-bottom:24px;font-weight:600}</style></head><body><header class="w top"><a class="brand" href="./"><svg class="mk" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 16L108 41V87L64 112 20 87V41Z" fill="#0A0E17" stroke="#00E5FF" stroke-width="6"/><path d="M44 44H84L76 53H44ZM44 59H76L68 68H44Z" fill="#00E5FF"/><path d="M44 74H84L76 83H44Z" fill="#A78BFA"/><circle cx="88" cy="63.5" r="4.5" fill="#00E5FF"/></svg>Echlon Labs</a><nav aria-label="Main"><a class="to" href="https://echlonai.echlonlabs.com/"><b>Echlon AI</b> <small>plans the work</small></a><a class="to" href="https://echlonengine.echlonlabs.com/"><b>Echlon Engine</b> <small>does the work</small></a><a class="cta" href="./#trial">Start a free trial</a></nav></header><main id="main" class="w doc"><p class="draft">DRAFT for Igal to check. Not legal advice.</p><h1>Privacy</h1>
 <h2>The trial form</h2><p>You give us your name, work email, company (optional) and the job you describe. It is emailed to hello@echlonlabs.com through Cloudflare. The form service does not store it. We keep the email to set up your trial and to answer you.</p>
-<h2>Visiting this site</h2><p>This site sets no cookies and has no analytics. It is served by GitHub Pages, and its font is loaded from Google Fonts, so GitHub and Google receive your IP address when you visit.</p>
+<h2>Visiting this site</h2><p>This site sets no cookies and has no analytics. It is served by GitHub Pages, so GitHub receives your IP address when you visit.</p>
 <h2>Your choice</h2><p>Write to hello@echlonlabs.com to see or delete what you sent us.</p></main><footer><div class="w"><span>&copy; 2026 Echlon Labs</span><nav aria-label="Footer"><a href="https://echlonengine.echlonlabs.com/">Echlon Engine</a><a href="https://echlonai.echlonlabs.com/">Echlon AI</a><a href="mailto:hello@echlonlabs.com">hello@echlonlabs.com</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>
